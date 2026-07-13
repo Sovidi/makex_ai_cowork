@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><addon xmlns="http://icplayer.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Math_Input" xsi:schemaLocation="http://icplayer.com ../../tools/addon.xsd">
+    <model>
+        <property name="Answers" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="Answers2" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="Answers3" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="Answers4" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="AnswerJson" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="group" nameLabel="Math_Input_Group" type="int"/>
+        <property name="type" nameLabel="module_tpye" type="int"/>
+        <property name="altText" nameLabel="Math_Input_altText" type="string"/>
+        <property name="Is Visible" nameLabel="Math_Input_is_visible" type="boolean"/>
+        <property name="Is Activity" nameLabel="Math_Input_is_activity" type="boolean"/>
+    </model>
+<css>math-field {
+    width: 100%;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+/*button {
+    border-radius: 8px;
+    padding: 8px;
+    margin: 8px 0;
+    font-size: 1em;
+    font-weight: bold;
+    font-family: system-ui;
+}
+p {
+    font-family: system-ui;
+    font-size: 1.5em;
+    padding: 8px;
+}*/
+#feedback {
+    font-family: system-ui;
+    font-size: 1.2em;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f0f0f0;
+}
+math-field::part(menu-toggle) {
+    display: none;
+}
+</css><view/><preview/><presenter>function AddonNaverMap_create() {
+    // to create version on mauthor-dev use storage.googleapis URL
+    var presenter = function() {};
+    var eventBus, playerController, playerService;
+    var isMouseDown = false;
+    var isTouchDown = false;
+    var isMouseBlocked = false;
+
+    // var clientID = 'q4xcqk01j4';
+
+    presenter.wasInitiated = false;
+    presenter.isVisibleOnStart = true;
+    presenter.map;
+
+    presenter.run = function(view, model){
+        if(!presenter.wasInitiated) {
+            presenter.init(view, model);
+        }
+    };
+
+
+    presenter.createPreview = function(view, model){
+        if(!presenter.wasInitiated) {
+            presenter.init(view, model);
+            presenter.disableEvents();
+        }
+    };
+
+    function makeMap(){
+        // // Create map container
+        const mapContainer = document.createElement('div');
+        mapContainer.id = presenter.view.id + "-container";
+        mapContainer.style.width = '100%';
+        mapContainer.style.height = '100%';
+        presenter.mapContainer = mapContainer;
+        // if( presenter.mapType == "pano" ){
+        //
+        // }
+        presenter.view.appendChild(mapContainer);
+
+        var map;
+        if( presenter.mapType == "pano" ){
+            // var scale = getScale();
+            // mapContainer.style.width = `calc(100% / ${scale.X})`;
+            // mapContainer.style.height = `calc(100% / ${scale.Y})`;
+            presenter.handleWindowResize();
+
+            naver.maps.onJSContentLoaded = function() {
+                map = new naver.maps.Panorama(mapContainer, {
+                    position:new naver.maps.LatLng(presenter.hpoint, presenter.vpoint),
+                    pov: {
+                        pan: -135,
+                        tilt: 29,
+                        fov: 100
+                    }
+                })
+            };
+        }else {
+            map = new naver.maps.Map(mapContainer, {
+                center: new naver.maps.LatLng(presenter.hpoint, presenter.vpoint),
+                zoom: presenter.zoom,
+                zoomControl: true,
+                zoomControlOptions: {
+                    style: naver.maps.ZoomControlStyle.LARGE,
+                    position: naver.maps.Position.TOP_RIGHT
+                },
+                mapTypeControl: true,
+                mapTypeId: presenter.mapType
+            });
+        };
+        presenter.map = map;
+
+        // var drawingManager;
+        // naver.maps.Event.once(map, 'init', function () {
+        //     drawingManager = new naver.maps.drawing.DrawingManager({map: map});
+        // });
+
+        // naver.maps.Event.addListener(drawingManager, 'drawingstart', function(e) {
+        //     var currentScale = getScale();
+        //     var drawingOptions = {};
+        //
+        //     switch(e.drawingMode) {
+        //         case naver.maps.drawing.DrawingMode.RECTANGLE:
+        //         case naver.maps.drawing.DrawingMode.POLYGON:
+        //         case naver.maps.drawing.DrawingMode.CIRCLE:
+        //             drawingOptions = {
+        //                 strokeWeight: 2 * currentScale.X,
+        //                 strokeColor: '#ff0000',
+        //                 fillColor: '#ff0000',
+        //                 fillOpacity: 0.4
+        //             };
+        //             break;
+        //         case naver.maps.drawing.DrawingMode.POLYLINE:
+        //             drawingOptions = {
+        //                 strokeWeight: 2 * currentScale.X,
+        //                 strokeColor: '#ff0000'
+        //             };
+        //             break;
+        //         case naver.maps.drawing.DrawingMode.MARKER:
+        //             drawingOptions = {
+        //                 icon: {
+        //                     content: '&lt;div style="transform: scale(' + currentScale.X + ',' + currentScale.Y + ');"&gt;&#128205;&lt;/div&gt;',
+        //                     size: new naver.maps.Size(22 * currentScale.X, 35 * currentScale.Y),
+        //                     anchor: new naver.maps.Point(11 * currentScale.X, 35 * currentScale.Y)
+        //                 }
+        //             };
+        //             break;
+        //     }
+        //
+        //     // Apply options to the current drawing
+        //     drawingManager.setOptions({
+        //         [e.drawingMode + 'Options']: drawingOptions
+        //     });
+        // });
+        //
+        // // Add event listener for drawing end to apply scale to the completed drawing
+        // naver.maps.Event.addListener(drawingManager, 'drawingend', function(e) {
+        //     var currentScale = getScale();
+        //     var drawing = e.overlay;
+        //     var type = e.drawingMode;
+        //
+        //     if (drawing &amp;&amp; type) {
+        //         var options = {
+        //             strokeWeight: 2 * currentScale.X,
+        //             strokeColor: '#ff0000',
+        //             fillColor: '#ff0000',
+        //             fillOpacity: 0.4
+        //         };
+        //
+        //         if (type === naver.maps.drawing.DrawingMode.MARKER) {
+        //             options = {
+        //                 icon: {
+        //                     content: '&lt;div style="transform: scale(' + currentScale.X + ',' + currentScale.Y + ');"&gt;&#128205;&lt;/div&gt;',
+        //                     size: new naver.maps.Size(22 * currentScale.X, 35 * currentScale.Y),
+        //                     anchor: new naver.maps.Point(11 * currentScale.X, 35 * currentScale.Y)
+        //                 }
+        //             };
+        //         } else if (type === naver.maps.drawing.DrawingMode.POLYLINE) {
+        //             options = {
+        //                 strokeWeight: 2 * currentScale.X,
+        //                 strokeColor: '#ff0000'
+        //             };
+        //         }
+        //
+        //         drawing.setOptions(options);
+        //     }
+        // });
+
+
+    }
+
+    function loadScript(id){
+        // // Create map container
+        // const mapContainer = document.createElement('div');
+        // mapContainer.style.width = '100%';
+        // mapContainer.style.height = '100%';
+        // view.appendChild(mapContainer);
+
+        // Load Naver Maps script
+        const script = document.createElement('script');
+        // if( presenter.mapType == "pano" ){
+        //     script.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${clientID}&amp;submodules=panorama`;
+        // }else {
+        //     script.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${clientID}&amp;submodules=drawing`;
+        // }
+
+        // console.log('presenter.url', presenter.url);
+        script.src = presenter.url;
+        script.onload = makeMap;
+        document.head.appendChild(script);
+    }
+
+    function getScale() {
+        if (presenter.playerController) {
+            const scaleInformation = presenter.playerController.getScaleInformation();
+            if (scaleInformation.baseScaleX !== 1.0 ||
+                scaleInformation.baseScaleY !== 1.0 ||
+                scaleInformation.scaleX !== 1.0 ||
+                scaleInformation.scaleY !== 1.0
+            ) {
+                return {X: scaleInformation.scaleX, Y: scaleInformation.scaleY};
+            }
+        }
+
+        const $content = $("#content");
+        if ($content.size() &gt; 0) {
+            const contentElem = $content[0];
+            const scaleX = contentElem.getBoundingClientRect().width / contentElem.offsetWidth;
+            const scaleY = contentElem.getBoundingClientRect().height / contentElem.offsetHeight;
+            return {X: scaleX, Y: scaleY};
+        } else {
+            return {X: 1.0, Y: 1.0};
+        }
+    }
+
+    presenter.handleWindowResize = function () {
+        var scale = getScale();
+        // if( naver &amp;&amp; naver.maps ) naver.maps.Event.trigger(presenter.map, 'resize');
+
+        if( presenter.mapType == "pano" ) {
+            var scale = getScale();
+            // var viewWidth = parseInt(presenter.view.style.width) || 100;
+            // var viewHeight = parseInt(presenter.view.style.height) || 100;
+
+            presenter.view.style.width = `calc(${presenter.viewWidth}px / ${scale.X})`;
+            presenter.view.style.height = `calc(${presenter.viewHeight}px / ${scale.Y})`;
+            console.log('presenter.mapContainer.style.width', presenter.view.style.width);
+        }
+    };
+
+    presenter.init = function(view, model) {
+        presenter.view = view;
+        presenter.$view = $(view);
+        presenter.model = model;
+        presenter.isVisible = ModelValidationUtils.validateBoolean(model["Is Visible"]);
+        // presenter.clientId = model["NCPClientId"];
+
+        presenter.zoom = parseInt(model["zoom"]);
+        presenter.hpoint = parseFloat(model["hpoint"]);
+        presenter.vpoint = parseFloat(model["vpoint"]);
+        presenter.mapType = model["mapType"];
+        presenter.url = decodeURIComponent(model["url"]);
+
+        presenter.viewWidth = parseInt(presenter.view.style.width) || 100;
+        presenter.viewHeight = parseInt(presenter.view.style.height) || 100;
+
+        loadScript(view.id);
+        
+
+        window.addEventListener('resize', function () {
+            presenter.handleWindowResize();
+        });
+
+        // presenter.answer3 = model["Answer3"];
+        // presenter.answer4 = model["Answer4"];
+        // presenter.answerJson = model["AnswerJson"];
+        // presenter.group = model["group"];
+        // presenter.type = model["type"];
+        presenter.isActivity = ModelValidationUtils.validateBoolean(model['Is Activity']);
+        // presenter.currentAnswer = '';
+        // presenter.view.firstChild.addEventListener('click', function (){});
+
+        presenter.wasInitiated = true;
+        presenter.isErrorMode = false;
+
+        const events = ["ShowAnswers", "HideAnswers"];
+        events.forEach((eventName) =&gt; {
+            eventBus.addEventListener(eventName, this);
+        });
+
+        //클릭시 이벤트
+        // presenter.view.firstChild.addEventListener('focus', () =&gt; {
+        //     presenter.clickHandler();
+        // });
+
+
+    };
+
+    presenter.setPlayerController = function(controller) {
+        presenter.playerController = controller;
+        eventBus = controller.getEventBus();
+    };
+
+
+    presenter.clickHandler = function(event) {
+        if (event !== undefined) {
+            event.stopPropagation();
+        }
+
+        // if (presenter.isShowAnswersActive || presenter.isErrorMode) {
+        //     presenter.view.firstChild.setOptions({ readOnly: true });
+        //     return;
+        // }
+        // presenter.view.firstChild.setOptions({ readOnly: false });
+        // mathVirtualKeyboard.visible = true;
+    };
+
+    presenter.onEventReceived = function (eventName, eventData) {
+        if (eventName == "ShowAnswers") {
+            // presenter.showAnswers();
+        }
+
+        if (eventName == "HideAnswers") {
+            // presenter.hideAnswers();
+        }
+
+    };
+
+
+    presenter.disableEvents = function () {
+        $(presenter.$view).css('pointer-events', 'none');
+    };
+
+    presenter.executeCommand = function(name, params) {
+        var commands = {
+            'show': presenter.show,
+            'hide': presenter.hide,
+            'showAnswers': presenter.showAnswers,
+            'hideAnswers': presenter.hideAnswers,
+        };
+        Commands.dispatch(commands, name, params, presenter);
+    };
+
+    presenter.setShowErrorsMode = function() {
+        presenter.isErrorMode = true;
+    };
+
+    presenter.setWorkMode = function() {
+        presenter.isErrorMode = false;
+    };
+
+    presenter.reset = function () {
+        presenter.isVisible ? presenter.show() : presenter.hide();
+        presenter.currentAnswer = '';
+        presenter.isShowAnswersActive = false;
+        presenter.isErrorMode = false;
+        presenter.view.firstChild.value = '';
+
+    };
+
+    presenter.getErrorCount = function(){
+        return 0;
+    };
+
+    presenter.getMaxScore = function(){
+        return presenter.isActivity ? 1 : 0;
+    };
+
+    presenter.getScore = function(){
+        return 1;
+    };
+
+    presenter.getState = function() {
+        // return JSON.stringify({
+        //     isVisible: presenter.isVisible,
+        //     currentAnswer: presenter.view.firstChild.value ? presenter.view.firstChild.value : presenter.currentAnswer,
+        //     answer: presenter.answer,
+        // });
+
+        return "";
+    };
+
+    presenter.setState = function(stateString){
+        // if (ModelValidationUtils.isStringEmpty(stateString)) return;
+        //
+        // var state = JSON.parse(stateString);
+        // presenter.view.firstChild.value = state.currentAnswer;
+        // presenter.currentAnswer = state.currentAnswer;
+        // if (state.isVisible) {
+        //     presenter.show();
+        // } else {
+        //     presenter.hide();
+        // }
+
+    };
+
+    presenter.show = function() {
+        presenter.setVisibility(true);
+        presenter.isVisible = true;
+    };
+
+    presenter.hide = function() {
+        presenter.setVisibility(false);
+        presenter.isVisible = false;
+    };
+
+    presenter.setVisibility = function(isVisible) {
+        presenter.$view.css("visibility", isVisible ? "visible" : "hidden");
+    };
+
+    presenter.showAnswers = function () {
+        // if (!presenter.isActivity){
+        //     return;
+        // }
+        //
+        // presenter.isShowAnswersActive = true;
+        // presenter.currentAnswer = presenter.view.firstChild.value;
+        // presenter.view.firstChild.value = presenter.answer;
+
+
+    };
+
+    presenter.hideAnswers = function () {
+        // if(!presenter.isActivity || !presenter.isShowAnswersActive) {
+        //     return;
+        // }
+        // presenter.isShowAnswersActive = false;
+        // presenter.view.firstChild.value = presenter.currentAnswer;
+
+    };
+
+    return presenter;
+
+}
+</presenter></addon>

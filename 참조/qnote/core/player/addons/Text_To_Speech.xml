@@ -1,0 +1,1361 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><addon xmlns="http://icplayer.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Text_To_Speech" xsi:schemaLocation="http://icplayer.com ../../tools/addon.xsd">
+    <model>
+        <property displayName="Configuration" isDefault="true" name="configuration" nameLabel="Text_To_Speech_configuration" type="list">
+            <property name="ID" nameLabel="Text_To_Speech_property_id" type="string"/>
+            <property displayName="Area" name="Area" nameLabel="Text_To_Speech_area" type="{Main, Header, Footer}"/>
+            <property isLocalized="true" name="Title" nameLabel="Text_To_Speech_property_title" type="string"/>
+        </property>
+
+        <property isLocalized="true" name="EnterText" nameLabel="Text_To_Speech_property_enter_text" type="string"/>
+        <property isLocalized="true" name="ExitText" nameLabel="Text_To_Speech_property_exit_text" type="string"/>
+        <property isLocalized="true" name="NewPage" nameLabel="Text_To_Speech_property_new_page" type="string"/>
+        <property isLocalized="true" name="PageLangTag" nameLabel="Text_To_Speech_property_page_lang_tag" type="string"/>
+        <property name="disableNewPageMessage" nameLabel="Text_To_Speech_property_disable_new_page_message" type="boolean"/>
+    </model>
+<css>.addon_Text_To_Speech {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+</css><view/><preview/><presenter>function AddonText_To_Speech_create() {
+
+    function getErrorObject (ec) { return {isValid: false, errorCode: ec}; }
+
+    function getCorrectObject (v) { return {isValid: true, value: v}; }
+
+    function getTextVoiceObject (text, lang) { return {text: text, lang: lang}; }
+
+    function getConfObject (id, area, title, description) {
+        return {
+            id: id,
+            area: area,
+            title: title,
+            description: description
+        };
+    }
+
+    var presenter = function () {};
+
+    presenter.savedSentences = [];
+    presenter.savedSentencesIndex = -1;
+    presenter.saveNextSentences = false;
+
+    presenter.messagesQueue = [];
+
+    presenter.ERROR_CODES = {
+        C01: 'Configuration cannot be empty',
+
+        S01: 'Sorry, your browser does not support speech synthesis.'
+    };
+
+//    presenter.LANGUAGES_CODES = {
+//        English: 'en-US',
+//        Polski: 'pl-PL',
+//        Deutsch: 'de-DE',
+//        DEFAULT: 'English'
+//    };
+
+    presenter.LANGUAGES_CODES = {
+        English: 'en-US',
+        Polski: 'pl-PL',
+        Deutsch: 'de-DE',
+        Korean: 'ko-KR',
+        DEFAULT: 'Korean'
+    };
+
+    presenter.AREAS = {
+        Main: 'main',
+        Header: 'header',
+        Footer: 'footer',
+        DEFAULT: 'Main'
+    };
+
+    // Maximum length of a single utterance. If exceeded, the utterence will be split into multiple shorter ones
+    presenter.maxUtteranceLength = 200;
+
+    presenter.mathjaxObject = {};
+
+    function parseConfiguration(configuration) {
+        if (!configuration) {
+            return getErrorObject('C01');
+        }
+
+        var addOnsTextToSpeechData = [];
+        for (var i = 0; i &lt; configuration.length; i++) {
+            var conf = configuration[i];
+            addOnsTextToSpeechData.push(getConfObject(
+                conf.ID,
+                ModelValidationUtils.validateOption(presenter.AREAS, conf.Area),
+                conf.Title
+            ));
+        }
+
+        return getCorrectObject(addOnsTextToSpeechData);
+    }
+
+    function parseLanguage(language) {
+        return getCorrectObject(presenter.LANGUAGES_CODES[language || 'English']);
+    }
+
+    presenter.validateModel = function (model) {
+        var validatedConfiguration = parseConfiguration(model['configuration']);
+        if (!validatedConfiguration.isValid) {
+            return getErrorObject(validatedConfiguration.errorCode);
+        }
+
+//        console.log("validatedConfiguration.value", validatedConfiguration.value);
+        return {
+            ID: model.ID,
+            isVisible: ModelValidationUtils.validateBoolean(model['Is Visible']),
+            isValid: true,
+
+            addOnsConfiguration: validatedConfiguration.value,
+            enterText: model['EnterText'],
+            exitText: model['ExitText'],
+            newPage: model['NewPage'] ? model['NewPage'] : "New page",
+            pageLangTag: model['PageLangTag'],
+            disableNewPageMessage: ModelValidationUtils.validateBoolean(model['disableNewPageMessage'])
+        }
+    };
+
+    function loadVoices () {
+        presenter.configuration.voices = window.speechSynthesis.getVoices();
+    }
+
+    presenter.upgradeModel = function(model) {
+        var upgradedModel = presenter.upgradeDisableNewPageMessage(model);
+        return upgradedModel;
+    }
+
+    presenter.upgradeDisableNewPageMessage = function(model) {
+        var upgradedModel = {};
+        $.extend(true, upgradedModel, model); // Deep copy of model object
+
+        if (upgradedModel['disableNewPageMessage'] === undefined) {
+            upgradedModel['disableNewPageMessage'] = "";
+        }
+
+        return upgradedModel;
+    }
+
+    presenter.presenterLogic = function (view, model, isPreview) {
+        presenter.$view = $(view);
+        var upgradedModel = presenter.upgradeModel(model);
+        presenter.configuration = presenter.validateModel(upgradedModel);
+
+        if (!isPreview) {
+            MutationObserverService.createDestroyObserver(presenter.configuration.ID, presenter.destroy, presenter.$view.get(0));
+            MutationObserverService.setObserver();
+        }
+
+        if (!presenter.configuration.isValid) {
+            DOMOperationsUtils.showErrorMessage(view, presenter.ERROR_CODES, presenter.configuration.errorCode);
+            return false;
+        }
+
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = function (e) {
+            loadVoices();
+        };
+
+        if ('speechSynthesis' in window) {
+
+        } else {
+            DOMOperationsUtils.showErrorMessage(view, presenter.ERROR_CODES, 'S01');
+            return false;
+        }
+
+        presenter.setVisibility(presenter.configuration.isVisible);
+
+        return false;
+    };
+
+    presenter.run = function (view, model) {
+        presenter.presenterLogic(view, model, false);
+        // presenter.getAllMathJax();
+    };
+
+
+
+
+
+    presenter.createPreview = function (view, model) {
+        presenter.presenterLogic(view, model, true);
+    };
+
+    presenter.getAddOnConfiguration = function (area, id) {
+        id = Array.isArray(id) ? id[0] : id;
+        area = Array.isArray(area) ? area[0] : area;
+
+        for (var i = 0; i &lt; presenter.configuration.addOnsConfiguration.length; i++) {
+            var conf = presenter.configuration.addOnsConfiguration[i];
+
+            if (conf.id === id &amp;&amp; conf.area.toLowerCase() === area.toLowerCase()) {
+                return conf;
+            }
+        }
+
+        return {title: '', description: ''};
+    };
+
+    function getResponsiveVoiceLanguage (langTag) {
+        /* Function at first take language from Responsive Voice text area, next is seeking in Responsive Voice
+        * library script and finally return default language */
+        const languages = presenter.playerController.getResponsiveVoiceLang();
+        const langDict = JSON.parse(languages ? languages : "{}");
+
+        if (!langTag) {
+            langTag = document.documentElement.lang;
+        }
+
+        if (langDict &amp;&amp; langDict[langTag]) {
+            return langDict[langTag];
+        } else if (isLanguageInLibrary(langTag)) {
+            return getLanguageFromLibrary(langTag);
+        }
+        return 'UK English Male';
+    }
+
+    function getLanguageFromLibrary (langTag) {
+        return window.responsiveVoice.responsivevoices.find(responsiveVoice =&gt; responsiveVoice.lang.includes(langTag)).name;
+    }
+
+    function isLanguageInLibrary (langTag) {
+        return window.responsiveVoice.responsivevoices.some(responsiveVoice =&gt; responsiveVoice.lang.includes(langTag));
+    }
+
+    function getSpeechSynthesisLanguage (langTag) {
+        if (!langTag) {
+            // get lang from document &lt;html lang=""&gt;
+            langTag = document.documentElement.lang;
+        }
+
+        loadVoices();
+
+        var languages = {
+            'en': "en-US",
+            'pl': 'pl-PL',
+            'de': 'de-DE',
+            'ko': 'ko-KR'
+        };
+        langTag = languages[langTag] || langTag;
+
+        for (var i=0; i&lt;presenter.configuration.voices.length; i++) {
+            if (presenter.configuration.voices[i].lang === langTag) {
+                return presenter.configuration.voices[i];
+            }
+        }
+
+        return presenter.configuration.voices[0];
+    }
+
+    function filterTexts (texts, languageGetter) {
+        return texts.map(function (t) {
+            console.log("filterTexts", texts);
+            return {
+                lang: languageGetter(t.lang),
+                text: t.text ? t.text : ''
+            };
+        }).filter(function (t) { return t.text !== '' });
+    }
+
+    // https://responsivevoice.org/
+    function responsiveVoiceSpeak (texts, finalCallback) {
+        var textsObjects = filterTexts(texts, getResponsiveVoiceLanguage);
+        if (finalCallback === undefined) finalCallback = null;
+
+        var onEndStack = { onend: finalCallback };
+        for (var i=textsObjects.length-1; i&gt;=0; i--) {
+            var textObject = textsObjects[i];
+            console.log("textObject", textObject);
+            if (i === 0) {
+                window.responsiveVoice.speak(textObject.text, textObject.lang, onEndStack);
+            } else {
+                onEndStack.onend = (function (textObject, onEndStack) {
+                    return function () {
+                        window.responsiveVoice.speak(textObject.text, textObject.lang, onEndStack);
+                    }
+                })($.extend({}, textObject), $.extend({}, onEndStack));
+            }
+        }
+    }
+
+    function containsOnlyNumbersAndDot(str) {
+        // 정규표현식을 사용하여 문자열이 숫자와 소수점으로만 구성되어 있는지 확인합니다.
+        // ^는 문자열의 시작을 나타냅니다.
+        // [0-9]는 0부터 9까지의 숫자를 의미합니다.
+        // \.은 소수점을 의미합니다.
+        // *는 앞의 패턴이 0회 이상 반복됨을 나타냅니다.
+        // $는 문자열의 끝을 나타냅니다.
+        var regex = /^[0-9.]*$/;
+
+        // 정규표현식과 매치되는지 확인합니다.
+        return regex.test(str);
+    }
+
+    function containsKorean(str){
+        str = str.replaceAll("|", "");
+        var regex = /[ㄱ-ㅎ|ㅏ-ㅣ|가-힣]/;
+        return regex.test(str);
+    }
+
+    presenter.intervalId = null;
+    presenter.intervalResume = null;
+
+    function replaceLang(texts){
+        for( var i=0; i&lt;texts.length; ++i){
+            //이석웅 추가
+            //한글이 없고 숫자로만 이루어 지지 않았다면 lang을 eng로 변경
+            console.log("texts[i].text", texts[i].text, containsKorean(texts[i].text), containsOnlyNumbersAndDot(texts[i].text) );
+            if( !containsKorean(texts[i].text) &amp;&amp; !containsOnlyNumbersAndDot(texts[i].text) ){
+                texts[i].lang = "en-US";
+            }
+        }
+    }
+
+
+
+    // https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
+    function speechSynthesisSpeak (texts, finalCallback) {
+        window.speechSynthesis.cancel();
+
+        console.log("speechSynthesisSpeak texts", texts);
+
+        // 이석웅 추가
+        // 2024.04.27
+//        replaceLang(texts);
+
+        if (presenter.intervalId != null) {
+        clearInterval(presenter.intervalId);
+            presenter.intervalId = undefined;
+        }
+        var onStartExecuted = false;
+        // Fix for running speak method after cancelling SpeechSynthesis queue
+        if(presenter.intervalResume != null) {
+            clearInterval(presenter.intervalResume);
+            presenter.intervalResume = undefined;
+        }
+
+        // Necessary for Chrome browser because instead stop reading
+        if (isChrome()) {
+                presenter.intervalResume = setInterval(function () {
+                window.speechSynthesis.pause();
+                window.speechSynthesis.resume();
+            }, 3000);
+        }
+
+        presenter.intervalId = setInterval(function() {
+
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                return;
+            }
+            var textsObjects = filterTexts(texts, getSpeechSynthesisLanguage);
+            if (textsObjects.length === 0) {
+                clearInterval(presenter.intervalId);
+                presenter.intervalId = undefined;
+
+                clearInterval(presenter.intervalResume);
+                presenter.intervalResume = undefined;
+                return;
+            }
+            if (presenter.intervalId == null) return;
+            var utterances = [];
+            for (var i=0; i&lt;textsObjects.length; i++) {
+                var textObject = textsObjects[i];
+                var msg = new SpeechSynthesisUtterance(textObject.text);
+                msg.volume = parseFloat(0.5); // 0 - 1
+                msg.rate = parseFloat(1); // 0 - 10
+                msg.pitch = parseFloat(1); // 0 - 2
+                msg.voice = textObject.lang;
+                var currentIntervalId = presenter.intervalId;
+                if (i === 0) {
+                    msg.onstart = function (event) {
+                        onStartExecuted = true;
+                        clearInterval(currentIntervalId);
+                        if (currentIntervalId !== presenter.intervalId) {
+                            window.speechSynthesis.cancel();
+                        }
+                    };
+                }
+                if (i === textsObjects.length - 1) {
+                    msg.onend = function (event) {
+                        if(currentIntervalId === presenter.intervalId){
+                            window.speechSynthesis.cancel();
+                        }
+                        if (finalCallback &amp;&amp; onStartExecuted){
+                            onStartExecuted = false;
+                            finalCallback();
+                            utterances = [];
+                        };
+                    };
+                }
+
+                //this list and "push" is solving the problem on
+                //'end' event of SpeechSynthesisUtterance object is not dispatched sometimes
+                //https://www.e-learn.cn/content/wangluowenzhang/603510
+                utterances.push(msg);
+                window.speechSynthesis.speak(msg);
+            }
+        }, 250);
+    }
+
+    function getAltTextOptions(expression) {
+        var options = {};
+        expression = expression.replace(/.*}\[/g, '');
+        expression = expression.replace('\]\[', '|');
+        expression = expression.replace('\]', '');
+        var optionExp = expression.split('\|');
+        for(var i=0;i&lt;optionExp.length;i++) {
+            var optionValues = optionExp[i].split(' ');
+            if(optionValues.length===2){
+                options[optionValues[0]]=optionValues[1];
+            }
+        }
+        return options;
+    }
+
+     presenter.parseAltTexts = function(texts){
+        for (var i=0; i &lt; texts.length; i++) {
+            if (texts[i].text !== null &amp;&amp; texts[i].text !== undefined &amp;&amp; texts[i].text.trim().length &gt; 0)
+            {
+                // altText elements with a langTag need to be isolated into seperate items
+                // in the texts array, so that they can use a different language tag.
+                var match = texts[i].text.match(/\\alt{([^{}|]*?)\|([^{}|]*?)}(\[([a-zA-Z0-9_\- ]*?)\])+/g);
+                if (match &amp;&amp; match.length&gt;0) {
+                    // get the first altText element with a lang tag.
+                    // if there are more, they will not be parsed in this iteration
+                    // instead, they will become a part of the tail and will be parsed in future iterations
+                    var matchText = match[0].trim();
+                    var originalMatchText = matchText;
+                    var splitTexts = texts[i].text.split(matchText);
+                    var startIndex = texts[i].text.indexOf(matchText);
+                    var readableText = matchText.replace(/.*\\alt{[^{}|]*?\|([^{}|]*?)}.*/g,"$1");
+                    var options = getAltTextOptions(originalMatchText);
+                    var langTag = "";
+                    if(options.hasOwnProperty('lang')){
+                        langTag = options.lang;
+                    }
+
+
+
+                    if (langTag.length!==0) {
+                        var altTextVoice = getTextVoiceObject(readableText, langTag);
+
+                        if (splitTexts) {
+                            if (splitTexts.length &gt; 2) {
+                                // It is possible that there will be multiple identical altText elements
+                                // if that is the case, all elements of the splitTexts array should be merged
+                                // with the exception of the head
+                                var newSplitTexts = splitTexts.splice(0, 1);
+                                newSplitTexts.push(splitTexts.join(originalMatchText));
+                                splitTexts = newSplitTexts;
+                            }
+                            if (splitTexts.length === 2) {
+                                texts[i].text = splitTexts[0];
+                                texts.splice(i + 1, 0, getTextVoiceObject(splitTexts[1], texts[i].lang));
+                                texts.splice(i + 1, 0, altTextVoice);
+                            } else if (splitTexts.length === 1) {
+                                texts[i].text = splitTexts[0];
+                                if (startIndex === 0) {
+                                    texts.splice(i, 0, altTextVoice);
+                                } else {
+                                    texts.splice(i + 1, 0, altTextVoice);
+                                }
+                            } else if(splitTexts.length === 0) {
+                                texts[i] = altTextVoice;
+                            }
+                        }
+                    } else {
+                        //if there is no lang option, there is not reason to create a new element in texts array
+                        texts[i].text = texts[i].text.replace(originalMatchText, readableText);
+                    }
+                }
+
+                // handle altText elements without a langTag
+                texts[i].text = texts[i].text.replace(/\\alt{.*?\|(.*?)}/g, '$1');
+
+                // __________ 밑줄 기호 대응
+                var splitParts = [];
+                var inputText = texts[i].text;
+                var splitText = "__________";
+                var arrSplitText = [ {"text":"__________", "alt":"밑줄, 빈칸"} ];
+
+                if (inputText.indexOf(splitText) &gt; -1) {
+                    for( var z=0; z&lt;arrSplitText.length; ++z ){
+                        splitText = arrSplitText[z]["text"];
+                        splitParts = inputText.split(splitText);
+                        var orgLang = texts[i].lang;
+
+                        // Insert the splitText back into the appropriate indices
+                        var resultArray = [];
+                        for (var idx = 0; idx &lt; splitParts.length; ++idx) {
+                            resultArray.push(splitParts[idx].trim());
+                            if (idx &lt; splitParts.length - 1) {
+                                resultArray.push(splitText);
+                            }
+                        }
+                        // console.log("Result array:", resultArray);
+
+                        var arrUnderlineTexts = [];
+                        for (var j = 0; j &lt; resultArray.length; ++j) {
+                            var altText = resultArray[j];
+                            var obj = {};
+                            obj.lang = (altText == splitText) ? "ko-KR" : orgLang;
+                            obj.text = (altText == splitText ) ? arrSplitText[z]["alt"] : altText;
+                            arrUnderlineTexts.push(obj);
+                        }
+
+                        if (arrUnderlineTexts.length &gt; 1) {
+                            for (var j = 0; j &lt; arrUnderlineTexts.length; ++j) {
+                                // console.log("arrUnderlineTexts[j]", arrUnderlineTexts[j], j, i);
+                                if (j ==0 ){
+                                    texts[i] = arrUnderlineTexts[j];
+                                }else{
+                                    texts.splice(i + j, 0, arrUnderlineTexts[j]);
+                                }
+
+                            }
+                            i += arrUnderlineTexts.length - 1; // Adjust the index to accommodate the newly added elements
+                        }
+                    }
+                }
+            }
+        }
+
+        // splitting matched texts might create elements with an empty text field. This removes them
+        texts = texts.filter(function(element){return element &amp;&amp; element.text &amp;&amp; element.text.trim().length&gt;0});
+        return texts;
+    };
+
+    // The speak method is overloaded:
+    // texts argument can be either an array of TextVoiceObjects, or a String
+    // langTag argument is optional and only used when texts is a String
+    presenter.speak = function (texts, langTag) {
+        console.log("speak", texts);
+        var class_ = Object.prototype.toString.call(texts);
+        if (class_.indexOf('String') !== -1) {
+            texts = [getTextVoiceObject(texts, langTag)];
+        }
+
+        presenter.speakWithCallback(texts, null);
+    };
+
+    function splitByPunctuationSigns(text) {
+        console.log("splitByPunctuationSigns", text);
+        let splitIndexes = findPunctuationSignsIndexes(text);
+        return splitByIndexesInConsiderationOfProtectedSyntax(text, splitIndexes);
+    }
+
+    function findPunctuationSignsIndexes(text) {
+        console.log("findPunctuationSignsIndexes", text);
+        const regexp = /[.,:;!?\/\\()]/g;
+        return Array.from(text.matchAll(regexp)).map(x =&gt; x.index);
+    }
+
+    function splitByEndOfSentenceSigns(text) {
+        console.log("splitByEndOfSentenceSigns", text);
+        let splitIndexes = findEndOfSentenceSignsIndexes(text);
+        return splitByIndexesInConsiderationOfProtectedSyntax(text, splitIndexes);
+    }
+
+    function findEndOfSentenceSignsIndexes(text) {
+        console.log("findEndOfSentenceSignsIndexes", text);
+        const regexp = /[.?!;]/g;
+        return Array.from(text.matchAll(regexp)).map(x =&gt; x.index);
+    }
+
+    function protectTimeSyntaxInText(text, splitIndexes) {
+        console.log("protectTimeSyntaxInText", text);
+        protectAMAndPMSyntaxInText(text, splitIndexes);
+        protectDigitHourSyntaxInText(text, splitIndexes);
+    }
+
+    function protectAMAndPMSyntaxInText(text, splitIndexes) {
+        console.log("protectAMAndPMSyntaxInText", text);
+        const regexp = /(at[\s]+[\d]{1,2}[\s]+)([ap].[m].)/g;
+        let matches = text.matchAll(regexp);
+        filterSplittingIndexes(matches, splitIndexes);
+    }
+
+    function protectDigitHourSyntaxInText(text, splitIndexes) {
+        console.log("protectDigitHourSyntaxInText", text);
+        const regexp = /([\s]+)([\d]{1,2}:[\d]{2})/g;
+        let matches = text.matchAll(regexp);
+        filterSplittingIndexes(matches, splitIndexes);
+    }
+
+    function protectNumberSyntaxInText(text, splitIndexes) {
+        console.log("protectNumberSyntaxInText", text);
+        const regexp = /()([0-9]*[.!?;][0-9])/g;
+        let matches = text.matchAll(regexp);
+        filterSplittingIndexes(matches, splitIndexes);
+    }
+
+    /**
+    * Leaves the indexes that are not between the range of the matches' second groups
+    * @param matches - RegExp matches, where second groups are texts protected from splitting
+    * @param splitIndexes - List of indexes (breaking points) to split text
+    * @return undefined
+    **/
+    function filterSplittingIndexes(matches, splitIndexes) {
+        for (const match of matches) {
+            const startIndex = match.index + match[1].length;
+            const endIndex = startIndex + match[2].length - 1;
+            for (let i = 0; i &lt; splitIndexes.length; i++) {
+                if (startIndex &lt;= splitIndexes[i] &amp;&amp; splitIndexes[i] &lt;= endIndex) {
+                    splitIndexes.splice(i, 1);
+                    i--;
+                }
+            }
+        }
+    }
+
+    /**
+    * Split text considering protected syntax using given indexes.
+    * @param text - Text to split
+    * @param splitIndexes - List of indexes (breaking points) to split text. A breakpoint will have no effect when referring to a protected syntax.
+    * @return split text
+    **/
+    function splitByIndexesInConsiderationOfProtectedSyntax(text, splitIndexes) {
+        protectTimeSyntaxInText(text, splitIndexes);
+        protectNumberSyntaxInText(text, splitIndexes);
+        return splitByIndexes(text, splitIndexes);
+    }
+
+    /**
+    * Split text using given indexes.
+    * @param text - Text to split
+    * @param splitIndexes - List of indexes (breaking points) to split text
+    * @return split text
+    **/
+    function splitByIndexes(text, splitIndexes) {
+        splitIndexes.unshift(-1);
+        splitIndexes.push(text.length);
+        let splitText = [];
+        for (let i = 1; i &lt; splitIndexes.length; i++) {
+            let textFragment = text.slice(splitIndexes[i-1] + 1, splitIndexes[i]);
+            if (textFragment.trim().length &gt; 0) {
+                splitText.push(textFragment);
+            }
+        }
+        return splitText;
+    }
+
+    presenter.removeUnnecessaryPunctuationMarks = function (texts) {
+        console.log("removeUnnecessaryPunctuationMarks", texts);
+        texts.forEach(text =&gt; {
+            const splittedWords = text.text
+                .replaceAll(" \/", ",")
+                .split(" ");
+
+            const newSentence = [];
+            splittedWords.forEach(word =&gt; {
+                if (word.trim().length) {
+                    const matchAfterLetter = word.match(/(\w\W)[.,?!]+/); // regex captures at least 2 special characters after word
+                    const matchAloneOrSeparated = word.match(/(^|\s)[.,?!(){}\\\/\-\[\]]+/); // regex captures at least 1 special separated character or character at the beginning of sentence
+                    if (matchAfterLetter) {
+                        newSentence.push(word.replace(matchAfterLetter[0], matchAfterLetter[1]));
+                    } else if (matchAloneOrSeparated &amp;&amp; !presenter.isMatchContainSentence(matchAloneOrSeparated)) {
+                        return;
+                    } else {
+                        newSentence.push(word);
+                    }
+                }
+            });
+            text.text = newSentence.join(" ");
+        });
+
+        return texts.filter(text =&gt; text.text.length);
+    };
+
+    presenter.isMatchContainSentence = function (word) {
+        if (!word) {
+            return;
+        }
+
+        return word['input'].match(/[a-zA-Z0-9]+/);
+    }
+
+    // Too long utterences may take much too long to load or exceed Speech Synthesis API character limit
+    presenter.splitLongTexts = function (texts) {
+        console.log("splitLongTexts", texts);
+        let finalSplitTexts = [];
+        texts.forEach(text =&gt; {
+            if (text === null || text === undefined) {
+                return;
+            }
+
+            const textLen = text.text.trim().length;
+            if (textLen === 0) {
+                return;
+            }
+
+            if (textLen &lt; presenter.maxUtteranceLength) {
+                finalSplitTexts.push(text);
+            } else {
+                let textFragments = splitLongText(text.text, text.lang);
+                finalSplitTexts = finalSplitTexts.concat(textFragments);
+            }
+        })
+        return finalSplitTexts;
+    }
+
+    function splitLongText(text, lang) {
+        console.log("splitLongText", text);
+        return minSplitHandler(text, lang, splitByEndOfSentenceSigns, splitLongSentence);
+    }
+
+    function splitLongSentence (sentence, lang) {
+        console.log("splitLongSentence", sentence);
+        return minSplitHandler(sentence, lang, splitByPunctuationSigns, splitLongSentenceByMaxUtterances);
+    }
+
+    function minSplitHandler (text, lang, currentSplitFunc, nextSplitFunc) {
+        console.log("minSplitHandler", text);
+        let finalSplitTexts = [];
+        let splitTexts = currentSplitFunc(text);
+        splitTexts.forEach((splitText) =&gt; {
+            const textLength = splitText.trim().length;
+            if (textLength === 0) {
+                return;
+            }
+
+            if (textLength &lt; presenter.maxUtteranceLength) {
+                finalSplitTexts.push({
+                    text: splitText,
+                    lang: lang
+                });
+            } else {
+                let textFragments = nextSplitFunc(splitText, lang);
+                finalSplitTexts = finalSplitTexts.concat(textFragments);
+            }
+        })
+        return finalSplitTexts;
+    }
+
+    // creates an array of utterances from a single text that exceeds max utterance length and has no natural break points
+    function splitLongSentenceByMaxUtterances (sentence, lang) {
+        console.log("splitLongSentenceByMaxUtterances", sentence);
+        let finalSplitTexts = [];
+        let sentenceLen = sentence.trim().length;
+        let maxSplitLen = sentenceLen / (Math.floor(sentenceLen / presenter.maxUtteranceLength) + 1);
+        let workString = '';
+        let words = sentence.split(/\s/);
+        for (let k = 0; k &lt; words.length; k++) {
+            workString += words[k] + ' ';
+            if (workString.length &gt; maxSplitLen) {
+                finalSplitTexts.push({
+                    text: workString,
+                    lang: lang
+                });
+                workString = '';
+            }
+        }
+        finalSplitTexts.push({
+            text: workString,
+            lang: lang
+        });
+        return finalSplitTexts;
+    }
+
+
+
+//    presenter.speakWithCallback = function (texts, callback) {
+//        console.log("speakWithCallback", texts)
+//        JaxToML.convert(texts, function(mml) {
+//            texts = presenter.parseAltTexts(texts);
+//            console.log("mml", mml);
+//            presenter.saveSentences(texts);
+//            if (isChrome()) {
+//                presenter.amplifyABeforeColon(texts);
+//            }
+//
+//
+//            presenter.readText(texts, callback);
+//        });
+//
+//    };
+
+    presenter.speakWithCallback = function (texts, callback) {
+        console.log("speakWithCallback1", texts);
+        texts = presenter.parseAltTexts(texts);
+        presenter.saveSentences(texts);
+        if (isChrome()) {
+            presenter.amplifyABeforeColon(texts);
+        }
+        presenter.readText(texts, callback);
+    };
+
+    /**
+    * Amplify the letter 'A' or 'a' before colon
+    * @param texts
+    * @return
+    **/
+    presenter.amplifyABeforeColon = function (texts) {
+        console.log("amplifyABeforeColon", texts);
+        const regex = /([Aa][\s]*?):/;
+        for (let i = 0; i &lt; texts.length; i++) {
+            texts[i].text = texts[i].text.replace(regex, "$1,");
+        }
+    }
+
+    function isChrome () {
+        const isEdge = navigator.userAgent.indexOf('Edge') !== -1 &amp;&amp; (!!navigator.msSaveBlob || !!navigator.msSaveOrOpenBlob);
+        const isOpera = !!window.opera || navigator.userAgent.indexOf('OPR/') !== -1;
+        const isSafari = navigator.userAgent.toLowerCase().indexOf('safari/') &gt; -1;
+        return (!isOpera &amp;&amp; !isEdge &amp;&amp; !!navigator.webkitGetUserMedia) || isElectron() || isSafari;
+    }
+
+    // function toMathML(jax,callback) {
+    //     var mml;
+    //     try {
+    //         mml = jax.root.toMathML("");
+    //     } catch(err) {
+    //         if (!err.restart) {throw err} // an actual error
+    //         return MathJax.Callback.After([toMathML,jax,callback],err.restart);
+    //     }
+    //     MathJax.Callback(callback)(mml);
+    // }
+
+    function toMathML(jax) {
+        var mml;
+        try {
+            mml = jax.root.toMathML("");
+        } catch(err) {
+           return ""
+        }
+
+        return mml;
+    }
+
+
+    presenter.getAllMathJax = function () {
+        if (presenter.mathjaxObject["inited"] == true) return;
+
+        try {
+            MathJax.typesetPromise().then(function () {
+                const mathItems = MathJax._.core.MathItem.mathItems;
+                for (var i = 0; i &lt; mathItems.length; i++) {
+                    let id = mathItems[i].inputID;
+                    let element = document.getElementById(id);
+                    var originalText = mathItems[i].originalText;
+                    presenter.mathjaxObject[originalText] = mathItems[i];
+                }
+
+                presenter.mathjaxObject["inited"] = true;
+            })
+        }catch(e){
+            var mathjax = MathJax.Hub.getAllJax();
+            for (var i = 0; i &lt; mathjax.length; i++) {
+                let id =  mathjax[i]["inputID"];
+                let element = document.getElementById(id);
+                var originalText = mathjax[i].originalText;
+                // var originalText =  "\\(" + element.innerText + "\\)";
+                // var originalText =  "\\" + element.innerText;
+                presenter.mathjaxObject[originalText] = mathjax[i];
+                // presenter.mathjaxObject[originalText]["MML"] = toMathML(mathjax[i]);
+            }
+            presenter.mathjaxObject["inited"] = true;
+        }
+    }
+    // presenter.getAllMathJax = function (){
+    //     if( presenter.mathjaxObject["inited"] == true ) return;
+    //
+    //     var mathjax = MathJax.Hub.getAllJax();
+    //     for (var i = 0; i &lt; mathjax.length; i++) {
+    //         let id =  mathjax[i]["inputID"];
+    //         let element = document.getElementById(id);
+    //         var originalText = mathjax[i].originalText;
+    //         // var originalText =  "\\(" + element.innerText + "\\)";
+    //         // var originalText =  "\\" + element.innerText;
+    //         presenter.mathjaxObject[originalText] = mathjax[i];
+    //         // presenter.mathjaxObject[originalText]["MML"] = toMathML(mathjax[i]);
+    //     }
+    //
+    //     presenter.mathjaxObject["inited"] = true;
+    // }
+
+    // MathML을 읽기 위해 수학 태그를 텍스트로 변환하는 함수
+    function mathmlToText(mathmlElement) {
+        let text = '';
+
+        // 자식 노드를 순회하면서 MathML 태그를 텍스트로 변환
+        mathmlElement.childNodes.forEach(child =&gt; {
+            if (child.nodeType === Node.ELEMENT_NODE) {
+                switch (child.tagName.toLowerCase()) {
+                    case 'mfrac':
+                        // 분수 처리
+                        text += `분수 ${mathmlToText(child.children[1])} 분의 ${mathmlToText(child.children[0])}`;
+                        break;
+                    case 'msup':
+                        // 제곱 처리
+                        text += `${mathmlToText(child.children[0])}의 ${mathmlToText(child.children[1])}`;
+                        break;
+                    case 'msub':
+                        // 첨자 처리
+                        text += `${mathmlToText(child.children[0])}의 아래 첨자 ${mathmlToText(child.children[1])}`;
+                        break;
+                    case 'msqrt':
+                        // 제곱근 처리
+                        text += `제곱근 ${mathmlToText(child.children[0])}`;
+                        break;
+                    case 'mroot':
+                        // 임의 근 처리
+                        text += `${mathmlToText(child.children[1])} 제곱근 ${mathmlToText(child.children[0])}`;
+                        break;
+                    case 'mfenced':
+                        // 괄호 처리
+                        text += `괄호 열고 ${mathmlToText(child)} 괄호 닫고`;
+                        break;
+                    case 'mtable':
+                        // 행렬 처리
+                        text += `행렬 ${child.childNodes.length} 행 ${mathmlToText(child)}`;
+                        break;
+                    case 'mtr':
+                        // 행 처리 (mtable 내부)
+                        text += `행 ${mathmlToText(child)}`;
+                        break;
+                    case 'mtd':
+                        // 셀 처리 (mtr 내부)
+                        text += `셀 ${mathmlToText(child)}`;
+                        break;
+                    case 'mi':
+                    case 'mn':
+                    case 'mo':
+                        // 숫자, 변수, 연산자 처리
+                        console.log("child.textContent", child.textContent);
+                        if( child.textContent == "("){
+                            text += " 괄호 열고 ";
+                        }else if( child.textContent == ")"){
+                            text += " 괄호 닫고 ";
+                        }else if( child.textContent == "−"){
+                            // text += "음수";
+                            text += " 빼기 ";
+                        }else if( child.textContent == "+"){
+                            text += " 더하기 ";
+                        }else {
+                            text += child.textContent;
+                        };
+                        break;
+                    case 'mtext':
+                        // 텍스트 처리
+                        text += child.textContent;
+                        break;
+                    case 'mover':
+                        // 벡터 처리 (위에 화살표가 있는 표현)
+                        text += `벡터 ${mathmlToText(child.children[0])}`;
+                        break;
+                    case 'munder':
+                        // 하부 첨자 (예: 극한) 처리
+                        text += `${mathmlToText(child.children[0])} 아래 ${mathmlToText(child.children[1])}`;
+                        break;
+                    case 'munderover':
+                        // 미분과 같은 연산 (위아래로 표시되는 연산자, 예: 극한)
+                        text += `위에 ${mathmlToText(child.children[2])} 아래 ${mathmlToText(child.children[1])} ${mathmlToText(child.children[0])}`;
+                        break;
+                    case 'lim':
+                        // 극한 처리
+                        text += `극한 ${mathmlToText(child)}`;
+                        break;
+                    case 'diff':
+                        // 미분 처리
+                        text += `미분 ${mathmlToText(child.children[0])}에 대한 ${mathmlToText(child.children[1])}`;
+                        break;
+                    default:
+                        // 처리되지 않은 태그는 재귀적으로 처리
+                        text += mathmlToText(child);
+                }
+            } else if (child.nodeType === Node.TEXT_NODE) {
+                text += child.textContent;
+            }
+        });
+
+        return text;
+    }
+
+
+    presenter.readText = function(texts, callback) {
+        presenter.getAllMathJax();
+
+        console.log("text.text", texts);
+        texts = presenter.splitLongTexts(texts);
+        texts = presenter.removeUnnecessaryPunctuationMarks(texts);
+
+        function doRead(){
+            if (window.responsiveVoice) {
+                responsiveVoiceSpeak(texts, callback);
+                return;
+            }
+
+            if ('speechSynthesis' in window) {
+                speechSynthesisSpeak(texts, callback);
+                return;
+            }
+
+            if (callback) {
+                callback();
+            }
+        }
+
+        // Check if texts contain MathJax expressions
+        // const containsMathJax = texts.some(text =&gt; /\\\((.*\S.*)\\\)|\\\[(.*\S.*)\\\]/.test(text.text));
+
+        const containsMathJax = texts.some(text =&gt; (text.text.indexOf("\\(") &gt; -1 || text.text.indexOf("\\[")) &gt; -1 );
+        if (containsMathJax) {
+
+
+            texts.forEach(text =&gt; {
+                //초기화
+                var arrReplace = [];
+                var cnt = 0;
+                var prevKey = "";
+                for (let key in presenter.mathjaxObject) {
+                    presenter.mathjaxObject[key]["used"] = false;
+
+                }
+                console.log("start =================== ", text.text);
+
+
+                for (let key2 in presenter.mathjaxObject) {
+                    prevKey = "";
+                    for (let key in presenter.mathjaxObject) {
+                        try {
+                            if (presenter.mathjaxObject[key]["used"]) continue;
+                            if (!text.text.includes(key)) continue;
+
+                            // 키값이 더 긴 값으로 대체한다.
+                            if (prevKey.length &gt; key.length) continue;
+                            prevKey = key;
+
+                        } catch (e) {
+                        };
+                    };
+
+                    if (prevKey == "") continue;
+
+                    presenter.mathjaxObject[prevKey]["used"] = true;
+                    let id = presenter.mathjaxObject[prevKey]["inputID"]
+
+
+                    if (id == undefined) continue;
+
+                    id += "-Frame";
+                    let element = document.getElementById(id);
+                    element = element.querySelector(".math");
+                    let replaceTxt = mathmlToText(element);
+
+                    arrReplace.push(replaceTxt);
+                    console.log("prevKey", prevKey);
+                    console.log("text.text1", text.text);
+                    console.log("replaceTxt", replaceTxt);
+                    text.text = text.text.replaceAll("\\(", "\\!@#");
+                    text.text = text.text.replaceAll("\\)", "\\!@#");
+                    console.log("text.text2", text.text);
+
+                    ++cnt;
+
+                    // for (var i = 0; i &lt; arrReplace.length; ++i) {
+                    //     text.text = text.text.replaceAll("#replace_" + i, arrReplace[i]);
+                    //     text.text = text.text.replaceAll("\\(", "");
+                    //     text.text = text.text.replaceAll("\\)", "");
+                    // }
+                    //
+                    // arrReplace = [];
+                };
+
+                console.log("arrReplace", arrReplace);
+                for (var i = 0; i &lt; arrReplace.length; ++i) {
+                    text.text = text.text.replaceAll("#rp" + i, arrReplace[i]);
+                    // text.text = text.text.replaceAll("\\!@#", "");
+                    // text.text = text.text.replaceAll("\\(", "");
+                    // text.text = text.text.replaceAll("\\)", "");
+                }
+
+                text.text = text.text.replaceAll("\\!@#", "");
+                text.text = text.text.replaceAll("\\(", "");
+                text.text = text.text.replaceAll("\\)", "");
+                text.text = text.text.replaceAll("\\", "");
+                console.log("end =================== ", text.text);
+            });
+        }else{
+            texts.forEach(text =&gt; {
+                console.log("text.text33", text.text);
+                text.text = text.text.replaceAll("\\(", "");
+                text.text = text.text.replaceAll("\\)", "");
+                text.text = text.text.replaceAll("\\", "");
+                console.log("text.text44", text.text);
+            });
+        }
+
+        doRead();
+
+
+        // if (window.responsiveVoice) {
+        //     responsiveVoiceSpeak(texts, callback);
+        //     return;
+        // }
+        //
+        // if ('speechSynthesis' in window) {
+        //     speechSynthesisSpeak(texts, callback);
+        //     return;
+        // }
+        //
+        // if (callback) {
+        //     callback();
+        // }
+    };
+
+    var delayedSpeakInterval = null; // only used by speakWhenIdle, which is why they are here and not at the top of the file
+    var delayedSpeakTimeout = null;
+    //This method works like speakWithCallback, except that it waits for TTS to be idle instead of interrupting it
+    presenter.speakWhenIdle = function (data, callback) {
+        console.log("speakWhenIdle data", data);
+        if(delayedSpeakTimeout) {
+            clearTimeout(delayedSpeakTimeout);
+            delayedSpeakTimeout = null;
+        }
+         if(delayedSpeakInterval) {
+            clearInterval(delayedSpeakInterval);
+            delayedSpeakInterval = null;
+        }
+
+        function setSpeakInterval (data, callback) {
+            console.log("setSpeakInterval", data);
+            delayedSpeakInterval = setInterval(function () {
+                var speechSynthSpeaking = false;
+                var responsiveVoiceSpeaking = false;
+
+                // Detect if TTS is idle
+                if ('speechSynthesis' in window) {
+                    speechSynthSpeaking = window.speechSynthesis.speaking;
+                }
+                if (window.responsiveVoice) {
+                    responsiveVoiceSpeaking = window.responsiveVoice.isPlaying();
+                }
+
+                if (!speechSynthSpeaking &amp;&amp; !responsiveVoiceSpeaking) {
+                    // If TTS is idle, pass data to TTS and break the loop
+                    clearInterval(delayedSpeakInterval);
+                    delayedSpeakInterval = null;
+                    presenter.speakWithCallback(data, callback);
+                }
+            }, 100);
+        }
+
+        /*
+        * The timeout is used to ensure that if animation is triggered by another addon,
+        * that addon has the opportunity to use TTS first, since animation acts as feedback
+        */
+        delayedSpeakTimeout = setTimeout(function(){ setSpeakInterval(data, callback); }, 200);
+    };
+
+    presenter.playTitle = function (area, id, langTag) {
+        if (area &amp;&amp; id) {
+            var textVoices = [getTextVoiceObject(presenter.getAddOnConfiguration(area, id).title, langTag)];
+            var module = null;
+            if(0 === area.toLowerCase().localeCompare("main")){
+                module = presenter.playerController.getModule(id);
+            } else if (0 === area.toLowerCase().localeCompare("footer")) {
+                module = presenter.playerController.getFooterModule(id);
+            } else if (0 === area.toLowerCase().localeCompare("header")) {
+                module = presenter.playerController.getHeaderModule(id);
+            }
+            if (module !== undefined &amp;&amp; module !== null &amp;&amp; module.hasOwnProperty('getTitlePostfix')) {
+                textVoices.push(getTextVoiceObject(module.getTitlePostfix(), langTag));
+            }
+            presenter.speak(textVoices);
+        }
+    };
+
+    presenter.playPageTitle = function () {
+        var textVoices = [];
+        textVoices.push(getTextVoiceObject(presenter.configuration.newPage,''));
+        if (!presenter.configuration.disableNewPageMessage) {
+            textVoices.push(getTextVoiceObject(presenter.playerController.getPageTitle(),presenter.configuration.pageLangTag));
+        }
+        presenter.speak(textVoices);
+    };
+
+    presenter.playEnterText = function () {
+        presenter.speak([getTextVoiceObject(presenter.configuration.enterText)]);
+    };
+
+    presenter.playExitText = function () {
+        presenter.speak([getTextVoiceObject(presenter.configuration.exitText)]);
+    };
+
+    presenter.getModulesOrder = function () {
+        return presenter.configuration.addOnsConfiguration.map(function (c) {
+            return {
+                id: c.id,
+                area: c.area
+            };
+        });
+    };
+
+    presenter.saveSentences = function(texts) {
+        console.log("saveSentences", texts);
+        if (!presenter.saveNextSentences) return;
+        presenter.saveNextSentences = false;
+        let textVoices = [];
+        for (let i = 0; i &lt; texts.length; i++) {
+            let speechText = texts[i];
+            let splitSpeechTexts = splitLongText(speechText.text, speechText.lang);
+            for (let j = 0; j &lt; splitSpeechTexts.length; j++) {
+                textVoices.push(window.TTSUtils.getTextVoiceObject(splitSpeechTexts[j].text, speechText.lang));
+            }
+        }
+        if (!presenter.compareSentences(presenter.savedSentences, textVoices)) {
+            presenter.savedSentences = textVoices;
+            presenter.savedSentencesIndex = -1;
+        }
+    }
+
+    presenter.clearSavedSentences = function() {
+        presenter.savedSentences = [];
+        presenter.savedSentencesIndex = -1;
+        presenter.saveNextSentences = false;
+    }
+
+    presenter.setSaveNextSentences = function(value) {
+        presenter.saveNextSentences = value;
+    }
+
+    presenter.readNextSavedSentence = function() {
+        if (presenter.savedSentences.length == 0) {
+            presenter.savedSentencesIndex = -1;
+            return;
+        }
+        presenter.savedSentencesIndex += 1;
+        if (presenter.savedSentencesIndex &gt;= presenter.savedSentences.length) presenter.savedSentencesIndex = presenter.savedSentences.length - 1;
+        presenter.readCurrentSavedSentence();
+    }
+
+    presenter.readPrevSavedSentence = function() {
+        if (presenter.savedSentences.length == 0) {
+            presenter.savedSentencesIndex = -1;
+            return;
+        }
+        presenter.savedSentencesIndex -= 1;
+        if (presenter.savedSentencesIndex &lt; 0) presenter.savedSentencesIndex = 0;
+        presenter.readCurrentSavedSentence();
+    }
+
+    presenter.readCurrentSavedSentence = function() {
+        presenter.readText([presenter.savedSentences[presenter.savedSentencesIndex]], null);
+    }
+
+    presenter.compareSentences = function(sentences1, sentences2) {
+        if (sentences1.length != sentences2.length) return false;
+        for (var i = 0; i &lt; sentences1.length; i++) {
+            if (sentences1[i].lang != sentences2[i].lang) return false;
+            if (sentences1[i].text != sentences2[i].text) return false;
+        }
+        return true;
+    }
+
+    presenter.setVisibility = function (isVisible) {
+        presenter.$view.css("visibility", isVisible ? "visible" : "hidden");
+    };
+
+    presenter.show = function () {
+        presenter.setVisibility(true);
+        presenter.configuration.isVisible = true;
+    };
+
+    presenter.hide = function () {
+        presenter.setVisibility(false);
+        presenter.configuration.isVisible = false;
+    };
+
+    presenter.executeCommand = function (name, params) {
+        if (!presenter.configuration.isValid) {
+            return;
+        }
+
+        var commands = {
+            "show": presenter.show,
+            "hide": presenter.hide,
+            "speak": function(params) {
+                    if (params.length === 2) {
+                        console.log("executeCommand", params[0], params[1]);
+                        presenter.speak(params[0], params[1]);
+                    } else if (params.length === 1) {
+                        console.log("executeCommand", params[0]);
+                        presenter.speak(params[0]);
+                    }
+                },
+            "playTitle": function(params) {
+                    if (params.length === 3) {
+                        presenter.playTitle(params[0],params[1],params[2]);
+                    } else if (params.length === 2) {
+                        presenter.playTitle(params[0],params[1]);
+                    }
+                },
+            "playEnterText": presenter.playEnterText,
+            "playExitText": presenter.playExitText,
+            "getModulesOrder": presenter.getModulesOrder
+        };
+
+        Commands.dispatch(commands, name, params, presenter);
+    };
+
+    presenter.getState = function () {
+        if( presenter.configuration ) {
+            return JSON.stringify({
+                addOnsConfiguration: presenter.configuration.addOnsConfiguration,
+                enterText: presenter.configuration.enterText,
+                exitText: presenter.configuration.exitText,
+
+                isVisible: presenter.configuration.isVisible
+            });
+        }else{
+            return "";
+        }
+    };
+
+    presenter.setPlayerController = function(controller) {
+        presenter.playerController = controller;
+    };
+
+    presenter.setState = function (state) {
+        if (ModelValidationUtils.isStringEmpty(state)) {
+            return;
+        }
+
+        var parsedState = JSON.parse(state);
+
+        presenter.configuration.addOnsConfiguration = parsedState.addOnsConfiguration;
+        presenter.configuration.enterText = parsedState.enterText;
+        presenter.configuration.exitText = parsedState.exitText;
+
+        presenter.configuration.isVisible = parsedState.isVisible;
+        presenter.setVisibility(presenter.configuration.isVisible);
+    };
+
+    presenter.cancelSpeechSynthesis = function(){
+        if (window.responsiveVoice) {
+            window.responsiveVoice.cancel();
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        if(presenter.speechSynthInterval!==null){
+            clearInterval(presenter.intervalId);
+            presenter.intervalId = undefined;
+
+            clearInterval(presenter.intervalResume);
+            presenter.intervalResume = undefined;
+        }
+    };
+
+    presenter.destroy = function () {
+        presenter.cancelSpeechSynthesis();
+        presenter.configuration = null;
+        presenter.$view = null;
+    };
+
+    return presenter;
+}
+</presenter></addon>

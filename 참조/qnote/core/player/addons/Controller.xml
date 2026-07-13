@@ -1,0 +1,828 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<addon id='Controller'>
+	<metadata></metadata>
+	<model>
+		<property name='Checks' displayName='Number of checks' type='string' isLocalized='false' isDefault='false'/>
+		<property name='Pages_IDs' displayName='Lesson pages&apos; IDs' type='text' isLocalized='false'
+		          isDefault='false'/>
+	</model>
+	<resources></resources>
+	<css></css>
+	<view></view>
+	<preview>&lt;p&gt;Controller&lt;/p&gt;</preview>
+	<presenter>function AddonController_create(){
+
+		var presenter = function () { };
+
+		let lastVisitedPageId = &apos;0&apos;;
+		let lastVisitedPageIndex = 0;
+		let resetPressed = false;
+		let varStModule;
+
+		presenter.setPlayerController = function (controller) {
+			presenter.playerController = controller;
+			presenter.eventBus = controller.getEventBus();
+			presenter.eventBus.addEventListener(&apos;ValueChanged&apos;, this);
+			presenter.eventBus.addEventListener(&apos;ShowAnswers&apos;, this);
+			presenter.eventBus.addEventListener(&apos;HideAnswers&apos;, this);
+			presenter.eventBus.addEventListener(&apos;PageLoaded&apos;, this);
+			presenter.eventBus.addEventListener(&apos;LimitedCheck&apos;, this);
+			presenter.eventBus.addEventListener(&apos;Reset&apos;, this);
+			presenter.eventBus.addEventListener(&apos;checked&apos;, this);
+
+			presenter.presentation = controller.getPresentation();
+			presenter.commander = controller.getCommands();
+			presenter.currentIndex = controller.getCurrentPageIndex();
+			presenter.scoreService = controller.getScore();
+
+		};
+
+		presenter.isQuiz = function () {
+			if( varStModule != null &amp;&amp; varStModule.getVariable('isQuiz') == 1){
+				return true;
+			}
+
+			return false;
+		}
+
+		function isSamsungBrowser() {
+			const ua = navigator.userAgent.toLowerCase();
+			return ua.includes('samsungbrowser');
+		}
+
+		presenter.samsungBrowser = function(){
+			// if( !isSamsungBrowser() ) return;
+
+			const icPageElement = document.querySelectorAll('.ic_page');
+			if (!icPageElement) {
+				console.log('ic_page 요소를 찾을 수 없습니다.');
+				return;
+			}
+
+			icPageElement.forEach(page => {
+
+				const radBnElements = Array.from(page.querySelectorAll('[id^="RadBn"]')).filter(el => el.id.length >= 8);
+				radBnElements.forEach(radBn => {
+					const htmlFace = radBn.querySelector('.html-face');
+					if (htmlFace) {
+						htmlFace.style.width = `${radBn.offsetWidth}px`;
+					}
+				});
+			});
+
+		}
+
+		presenter.addNoTranslate = function () {
+			// console.time('addNoTranslate');
+
+			// 메타 태그 추가 (없는 경우)
+			if (!document.querySelector('meta[name="google"][content="notranslate"]')) {
+				const meta = document.createElement('meta');
+				meta.name = 'google';
+				meta.content = 'notranslate';
+				document.head.appendChild(meta);
+			}
+
+			// ic_page 클래스를 가진 요소 찾기
+			// const icPageElement = document.querySelector('.ic_page');
+			const icPageElement = document.querySelectorAll('.ic_page');
+
+			if (!icPageElement) {
+				console.log('ic_page 요소를 찾을 수 없습니다.');
+				return;
+			}
+
+			// 영어 텍스트를 감지하는 정규표현식
+
+			//const englishRegex = /([A-Za-z][A-Za-z\s.,!!”?'"“():-]*[A-Za-z]|[A-Za-z])/g;
+			//const englishRegex = /([\sA-Za-z][\sA-Za-z.,!!”??'’"“():-]*[\sA-Za-z]|[\sA-Za-z])/g;
+			//const englishRegex = /([\sA-Za-z(][\sA-Za-z.,!!”??'’"“():-]*[\sA-Za-z)]|[\sA-Za-z()])/g;
+			//const englishRegex = /([A-Za-z(][A-Za-z\s.,!!”??'’"“..():-]*[A-Za-z)]|[A-Za-z()])/g;
+			//const englishRegex = /([A-Za-z0-9(][A-Za-z0-9\s.,!!”??'’"“..():-]*[A-Za-z0-9)]|[A-Za-z0-9()])/g;
+			//const englishRegex = /([A-Za-z0-9(/][A-Za-z0-9\s.,!!”??'’"“..():/\-]*[A-Za-z0-9)/]|[A-Za-z0-9()/])/g;
+			// const englishRegex = /([A-Za-z0-9\p{P}\p{S}][A-Za-z0-9\s\p{P}\p{S}]*[A-Za-z0-9\p{P}\p{S}]|[A-Za-z0-9\p{P}\p{S}])/gu;
+			const englishRegex = /([A-Za-z0-9\p{P}\p{S}][A-Za-z0-9\s\p{P}\p{S}]*[A-Za-z0-9\p{P}\p{S}]|[A-Za-z0-9])/gu;
+
+			// arrBlock = ["다음", "안의", "배열"];
+			// const koreanBlockRegex = new RegExp(`(${arrBlock.join('|')})`, 'g');
+
+
+
+
+
+
+			// 텍스트 노드를 처리하는 함수
+			function processTextNode(textNode) {
+				const text = textNode.textContent;
+				// 영어 부분을 span으로 감싸기
+				const wrappedText = text.replace(englishRegex, '&lt;span translate=&quot;no&quot;  data-translate=&quot;no&quot; lang=&quot;en&quot; class=&quot;notranslate&quot;&gt;$1&lt;/span&gt;' );
+				// 영어 부분을 span으로 감싸기
+				// const wrappedText = wrappedText1.replace(koreanBlockRegex, '&lt;span translate=&quot;no&quot;  data-translate=&quot;no&quot; lang=&quot;en&quot; class=&quot;notranslate&quot;&gt;$1&lt;/span&gt;' );
+
+				// 새로운 HTML 요소 생성
+				const tempDiv = document.createElement('div');
+				tempDiv.innerHTML = wrappedText;
+
+				// 기존 텍스트 노드를 새로운 요소들로 교체
+				const parentNode = textNode.parentNode;
+				const fragment = document.createDocumentFragment();
+
+				// tempDiv의 자식 노드들을 fragment에 추가
+				while (tempDiv.firstChild) {
+					fragment.appendChild(tempDiv.firstChild);
+				}
+
+				// 기존 텍스트 노드를 fragment로 교체
+				parentNode.replaceChild(fragment, textNode);
+
+				// 영어가 포함된 경우에만 처리
+				if (englishRegex.test(text)) {
+				}
+			}
+
+			// 모든 노드를 순회하며 텍스트 노드 찾기
+			function traverseNodes(node) {
+				// 텍스트 노드인 경우 처리
+				if (node.nodeType === Node.TEXT_NODE) {
+					processTextNode(node);
+				} else {
+					// 자식 노드들을 배열로 복사 (DOM 변경 시 NodeList가 변경되는 것을 방지)
+					const children = Array.from(node.childNodes);
+					children.forEach(child =&gt; traverseNodes(child));
+				}
+			}
+
+			// ic_page 하위 모든 노드 순회
+
+			icPageElement.forEach(element => {
+				traverseNodes(element);
+			});
+			// console.timeEnd('addNoTranslate');
+		}
+
+
+		presenter.addTabKey = function(){
+			document.querySelectorAll('.ic_page').forEach(el => {
+				el.setAttribute('tabindex', '0');
+
+				// Add focus event listener
+				el.addEventListener('focus', function () {
+					presenter.playerController.enableKeyboardNavigation();
+				});
+			});
+		}
+
+		presenter.run = function (view, model) {
+			// console.log(&apos;Controller devapril v1.03&apos;);
+
+			// 삼성 브라우저 객관식 사이즈 예외처리
+			presenter.samsungBrowser();
+
+			presenter.addTabKey();
+
+			presenter.addNoTranslate();
+
+
+
+
+			// 퀴즈문항인 경우만 실행
+			try {
+				varStModule = presenter.playerController.getModule('VarSt1');
+				// console.log(varStModule)
+				if( presenter.isQuiz() ){
+					presenter.initChoiceQuiz();
+					presenter.initTextQuiz();
+					presenter.addTextChangeEventForQuiz()
+					presenter.initCheckBtn()
+				}
+			} catch (e) {
+				console.log('Error getting VarSt1 module:', e);
+			}
+		};
+
+		// 퀴즈 문항의 객관식인경우
+		presenter.initChoiceQuiz = function(eventData){
+			// let input = presenter.playerController.getModule('Text1');
+			$('[id=Text1]').find('input').addClass('ic_gap-quiz')
+		}
+
+		// 퀴즈 문항의 경우 채점 버튼 css 적용
+		presenter.initCheckBtn = function(eventData){
+			presenter.objInputCorrect = {};
+
+
+			$('[id=DStBt1]')
+					.text('정답 확인')
+					.addClass('btn-quiz-check')
+					.hover(
+							function () {
+								if (!$(this).prop('disabled')) {
+									$(this).addClass('btn-quiz-check-hover').removeClass('btn-quiz-check');
+								};
+							},
+							function () {
+								$(this).removeClass('btn-quiz-check-hover').addClass('btn-quiz-check');
+							}
+					)
+					.mousedown(function () {
+						if (!$(this).prop('disabled')) {
+							$(this).addClass('btn-quiz-check-active');
+						};
+					})
+					.mouseup(function () {
+						if (!$(this).prop('disabled')) {
+							$(this).removeClass('btn-quiz-check-active');
+						};
+					})
+					.click(function() {
+						if (!$(this).prop('disabled')) {
+							//채점 UI 표시
+							presenter.showCorrectUI();
+							presenter.sendCheckEvent( presenter.getInputCorrect() );
+						};
+					})
+					.keyup(function (e) {
+						if (e.keyCode === 32 &amp;&amp; !$(this).prop('disabled')) { // Space bar
+							$(this).click();
+						}
+					})
+					.prop('disabled', function(i, val) {
+						$(this).toggleClass('btn-quiz-disable', val);
+					})
+		}
+
+		// 퀴즈문항의 영단어 입력인 경우
+		presenter.initTextQuiz = function(eventData){
+			$('[id^=SInpt]').on('keydown', function (e) {
+				// console.log("initTextQuiz", e.keyCode);
+				if (e.keyCode === 39) { // 오른쪽 방향키
+					let $next = $(this).next('[id^=SInpt]');
+					if ($next.length === 0 &amp;&amp; $(this).attr('id') !== 'SInpt30') {
+						let currentNum = parseInt($(this).attr('id').replace('SInpt', ''));
+						$next = $(`[id=SInpt${currentNum + 1}]`);
+					}
+
+					if ($next.length > 0) {
+						$next.find('input').focus().select();
+					}
+
+				}else if(e.keyCode === 37) { // 왼쪽 방향키
+					let $prev = $(this).prev('[id^=SInpt]');
+					if ($prev.length === 0 &amp;&amp; $(this).attr('id') !== 'SInpt1') {
+						let currentNum = parseInt($(this).attr('id').replace('SInpt', ''));
+						$prev = $(`[id=SInpt${currentNum - 1}]`);
+					}
+
+					let $input = $prev.find('input');
+					$input.focus();
+					setTimeout(() => {
+						$input[0].selectionStart = $input[0].selectionEnd = $input.val().length;
+					}, 0);
+
+				};
+			});
+
+
+			if ($('[id=DStBt1]').length > 0) {
+				$('[id=DStBt1]').prop('disabled', true);
+			}
+
+		};
+
+
+		// 키보드 노출
+		presenter.showKeyboard = function (eventData) {
+			for(let i=1; i&lt;31; i++) {
+				let input = $(`[id=SInpt${i}]`).find('input');
+				if(input.is(':focus')) {
+					return;
+				}
+			}
+			// Default to first input if none focused
+			$('[id=SInpt1]').find('input').focus().select();
+		}
+
+		// 단답형의 정오답 보여주기
+		presenter.objInputCorrect = {};
+		presenter.setInputCorrect = function(eventData) {
+			let id = eventData.source;
+			let input = presenter.playerController.getModule(id);
+
+			let isCorrect = (eventData.score == 'all' || eventData.score == '1');
+			presenter.objInputCorrect[id] = isCorrect;
+		}
+
+		presenter.getInputCorrect = function() {
+			let isCorrect = true;
+			for(let i=1; i &lt; 50; i++) {
+				let inputId = 'SInpt' + i;
+
+				if (!document.querySelector('[id=' + inputId + ']')) {
+					break;
+				}
+
+
+				if( !presenter.objInputCorrect.hasOwnProperty(inputId) ){
+					return false;
+				}else{
+					if( !presenter.objInputCorrect[inputId] ) return false;
+				}
+			}
+
+			return true;
+		}
+
+		presenter.showCorrectUI = function() {
+
+			for(let i=1; i &lt; 50; i++) {
+				let inputId = 'SInpt' + i;
+				let isCorrect = false;
+
+				if( presenter.objInputCorrect.hasOwnProperty(inputId) ){
+					isCorrect = presenter.objInputCorrect[inputId];
+				}
+
+
+				if (isCorrect) {
+					$('[id=' + inputId + ']').find('input').removeClass('ic_gap-wrong-quiz')
+					$('[id=' + inputId + ']').find('input').addClass('ic_gap-correct-quiz')
+					$('[id=' + inputId + ']').find('input').prop('disabled', true)
+				} else {
+					$('[id=' + inputId + ']').find('input').removeClass('ic_gap-correct-quiz')
+					$('[id=' + inputId + ']').find('input').addClass('ic_gap-wrong-quiz')
+					$('[id=' + inputId + ']').find('input').prop('disabled', true)
+				}
+				var input = presenter.playerController.getModule(inputId);
+				if( input ) input.disableGap();
+			}
+		}
+
+		// 퀴즈 문항의 객관식인경우
+		presenter.preScore = 0;
+		presenter.delayTimeForCheck = 2 * 1000;
+		presenter.choiceChangeEventForQuiz = function(eventData){
+			try {
+				// todo modify 퀴즈문항인 경우만 실행
+				let id = eventData.source;
+				let txtId = presenter.playerController.getModule(id);
+
+				let txtIds = []
+				txtIds.push(presenter.playerController.getModule('TxtId1'));
+				txtIds.push(presenter.playerController.getModule('TxtId2'));
+				txtIds.push(presenter.playerController.getModule('TxtId3'));
+				txtIds.push(presenter.playerController.getModule('TxtId4'));
+
+				let checkElements = $('#' + id);
+				let lastDivText = $(checkElements).children('div:last').text();
+
+				let input = presenter.playerController.getModule('Text1');
+				// let input = presenter.playerController.getModule('SInpt1');
+				// $('[id=SInpt1]').find('input').val(lastDivText);
+				let isCorrect = (parseInt(presenter.preScore) > 0 &amp;&amp; eventData.item == 'all');
+
+				var isShowAnswer = ( $('[id=Text1]').find('input').length > 0 );
+
+				let isHideAnswer = false;
+				if ((presenter.preScore == 0 &amp;&amp; eventData.value == "" &amp;&amp; eventData.item == "all")
+						|| eventData.value == "0") {
+					if(input) input.hideAnswers();
+					isHideAnswer = true;
+				} else {
+					if(input) input.showAnswers();
+				}
+
+
+				$('[id=Text1]').find('input').removeClass('ic_gap-wrong-quiz')
+				$('[id=Text1]').find('input').addClass('ic_gap-correct-quiz')
+
+
+				if (isHideAnswer) {
+					$('[id=Text1]').find('input').removeClass('ic_gap-wrong-quiz')
+					$('[id=Text1]').find('input').removeClass('ic_gap-correct-quiz')
+				} else {
+					for (let i = 0; i &lt; txtIds.length; i++) {
+						if (txtIds[i] == txtId) {
+							txtIds[i].setShowErrorsMode();
+						} else {
+							txtIds[i].reset();
+						}
+						// txtIds[i].setShowErrorsMode(txtId == txtIds[i]);
+					}
+
+
+
+					let SA = presenter.playerController.getModule(&apos;ShAns1&apos;);
+					if (!SA) SA = presenter.playerController.getModule(&apos;Show_Answers1&apos;);
+					if (SA) {
+						SA.sendEvent("ShowAnswers");
+					}
+
+					for (let i = 0; i &lt; txtIds.length; i++) {
+						if (txtIds[i] == txtId) {
+							txtIds[i].setShowErrorsMode();
+						}
+						txtIds[i].disable();
+					};
+				}
+
+
+				presenter.preScore = eventData.score;
+
+				presenter.sendCheckEvent(isCorrect, true);
+
+			}catch(e){
+				console.log(e)
+			};
+		}
+
+		//채점 이벤트 발송
+		presenter.sendCheckEvent = function(isCorrect, isComepleteForce=false){
+			// 마킹 이벤트 발송
+			presenter.eventBus.sendEvent('checked', {
+				source: 'showMarking',
+				data: {
+					'isCorrect': isCorrect
+				}
+			});
+
+			setTimeout(function(){
+				// console.log("채점 호출");
+				// 채점 이벤트 발송
+				presenter.eventBus.sendEvent('checked', {
+					source: 'quizChecked',
+					data: {
+						'isCorrect': isCorrect,
+						'isComepleteForce': isComepleteForce
+					}
+				});
+			}, presenter.delayTimeForCheck);
+		}
+
+		// 퀴즈 문항의 단답형인경우 1글자씩 입력받고 다음 input으로 이동한다.
+		presenter.addTextChangeEventForQuiz = function (){
+			try {
+
+				let inputValue = "";
+				let hasText = true;
+				$('[id^=SInpt]').on('input', function (e) {
+					inputValue = $(this).find('input').val();
+					// Only allow English letters
+					if (!/^[A-Za-z]*$/.test(inputValue)) {
+						var thiz = $(this);
+						setTimeout(function() {
+							thiz.find('input').val("");
+
+						}, 100);
+						thiz.find('input').focus().select();
+						return;
+					}
+
+					// 두글자 이상이면 삭제
+					if (inputValue.length >= 2) {
+						inputValue = inputValue.substring(0, 1);
+						$(this).find('input').val(inputValue);
+					}
+
+					if (inputValue.length > 0) {
+						let $next = $(this).next('[id^=SInpt]');
+						if ($next.length === 0 &amp;&amp; $(this).attr('id') !== 'SInpt30') {
+							let currentNum = parseInt($(this).attr('id').replace('SInpt', ''));
+							$next = $(`[id=SInpt${currentNum + 1}]`);
+						}
+
+						if ($next.length > 0) {
+							$next.find('input').focus().select();
+						}
+
+					} else if (inputValue.length == 0) {
+						// $(this).prev('[id^=SInpt]').find('input').focus().select();
+					}
+
+					$(this).find('input')
+
+					hasText = presenter.hasText();
+				});
+
+				$('[id^=SInpt]').on('keydown', function (e) {
+					if (e.keyCode === 8) { // Backspace key
+						e.preventDefault();
+
+						let $input = $(this).find('input');
+						if ($input.val().length === 0) {
+
+							let $prev = $(this).prev('[id^=SInpt]');
+
+							if ($prev.length === 0 &amp;&amp; $(this).attr('id') !== 'SInpt1') {
+								let currentNum = parseInt($(this).attr('id').replace('SInpt', ''));
+								$prev = $(`[id=SInpt${currentNum - 1}]`);
+							}
+
+							$prev.find('input').focus().select();
+						} else {
+							$input.val('');
+						}
+						hasText = presenter.hasText();
+					}
+
+				});
+
+
+			}catch(e){};
+		};
+
+		presenter.hasText = function(){
+			let hasText = true;
+			$('[id^=SInpt]').each(function() {
+				if ( !$(this).find('input').val() ) {
+					hasText = false;
+					return ;
+				}
+			});
+
+			$('[id=DStBt1]').prop('disabled', !hasText);
+			$('[id=DStBt1]').toggleClass('btn-quiz-disable', !hasText);
+			return hasText;
+		}
+
+		presenter.changeAudioTextUI = function(){
+			// let audioUI = document.querySelector('#TxAud1');
+			// let popupBtn = document.querySelector('#SmPop1');
+			// let scriptBtn = document.querySelector('#Audio_Text1');
+			//
+			// console.log("audioUI", audioUI)
+			// let movePosx = 20;
+			// if (audioUI) {
+			// audioUI.style.left = (parseInt(getComputedStyle(audioUI).left) - movePosx) + 'px';
+			// }
+			//
+			// if (popupBtn) {
+			// popupBtn.style.left = (parseInt(getComputedStyle(popupBtn).left) - movePosx) + 'px';
+			// }
+			//
+			// if (scriptBtn) {
+			// scriptBtn.style.left = (parseInt(getComputedStyle(scriptBtn).left) - movePosx) + 'px';
+			// }
+
+			let script = document.querySelector('#Audio_Text1 .doublestate-button-image');
+			if (script) {
+				script.style.height = '20px';
+				script.style.marginTop = '2px';
+			}
+
+			let popup = presenter.playerController.getModule('SmPop1');
+			if(popup) popup.deselect();
+		}
+
+
+		// 채점시
+		presenter.ScoreChanged = function(){
+			// console.log("ScoreChanged");
+			setTimeout(function(){
+				let popup = presenter.playerController.getModule('SmPop1');
+				if( popup ) popup.setWorkMode();
+
+				let audioText = presenter.playerController.getModule('Audio_Text1');
+				if( audioText ) audioText.setWorkMode();
+			}, 500)
+
+		}
+
+		presenter.onEventReceived = function (eventName, eventData) {
+			if (eventData.source == undefined) return;
+
+			// console.log("eventName", eventName, "eventData", eventData)
+
+			// 채점시
+			if (eventName == &apos;checked&apos;) {
+				presenter.ScoreChanged(eventData);
+			}
+
+
+			// 퀴즈 텍스트 정답형이 선택될때
+			if (presenter.isQuiz() &amp;&amp; eventName == &apos;ValueChanged&apos; &amp;&amp; eventData.source.indexOf(&apos;TxtId&apos;)
+					> -1) {
+				presenter.choiceChangeEventForQuiz(eventData);
+			}
+
+			// 퀴즈 텍스트 정답형이 선택될때
+			if (presenter.isQuiz() &amp;&amp; eventName == &apos;ValueChanged&apos; &amp;&amp; eventData.source.indexOf(&apos;SInpt&apos;)
+					> -1) {
+				presenter.setInputCorrect(eventData);
+			}
+
+			// 퀴즈 키보드 노출 버튼을 눌렀을때
+			if (presenter.isQuiz() &amp;&amp; eventName == &apos;ValueChanged&apos; &amp;&amp; eventData.source.indexOf(&apos;Audio_Text2&apos;)
+					> -1) {
+				presenter.showKeyboard();
+			}
+
+			// 퀴즈가 아니면서 입력값이 변결될떄
+			if ( !presenter.isQuiz() &amp;&amp; eventName == &apos;ValueChanged&apos; ) {
+				// console.log("eventData", eventData)
+			}
+
+			// 부분 팝업이 닫힐때 textAudio가 있으면 초기화
+			if (eventName == &apos;ValueChanged&apos; &amp;&amp; eventData.source == &apos;SmPop1&apos; &amp;&amp;
+					eventData.value == &apos;0&apos;) {
+				let audio = presenter.playerController.getModule(&apos;TxAud1&apos;);
+				if( audio ){
+					audio.audio.currentTime = 0;
+					audio.changeSlide(0);
+				}
+			}
+			// === Highlighted Text modules as audio script on page ===
+			if (eventName == &apos;PageLoaded&apos; &amp;&amp; eventData.source != &apos;header&apos; &amp;&amp;
+					eventData.source != &apos;footer&apos;) {
+
+				// Hide &apos;.additional_hide_mathjax&apos; &lt;span&gt; from being read by screen-readers
+				$(&apos;.additional_hide_mathjax&apos;).attr(&apos;aria-hidden&apos;, &apos;true&apos;);
+
+				// presenter.hideModules(&apos;Feedback&apos;);
+				// let feedback = presenter.playerController.getModule(&apos;Feedback&apos;);
+				// if (feedback) feedback.hide();
+
+				let scripts = presenter.getPageModules(&apos;audio_script&apos;);
+				let audio = presenter.playerController.getModule(&apos;TxAud1&apos;);
+
+				presenter.changeAudioTextUI();
+
+
+				// console.log("scripts", scripts);
+				// console.log("audio", audio);
+				if (audio &amp;&amp; scripts !== undefined &amp;&amp; scripts.length &gt; 0) {
+					let scr = $(audio.getView()).find(&apos;.textaudio-text&apos;)[0];
+					if (scr !== undefined) {
+						let observer = new MutationObserver((ev) =&gt; {
+							let nodes = ev.filter(el =&gt; el.target.className.indexOf(&apos;active&apos;) &gt;= 0);
+							if (nodes.length &gt; 0) {
+								let target = nodes[0].target;
+								if (target !== undefined) {
+									presenter.resetAudioscripts();
+									let idx = target.getAttribute(&apos;data-selectionid&apos;);
+									let active = presenter.playerController.getModule(&apos;audio_script&apos; + idx);
+									if (active) {
+										$(active.getView()).css({ color: &apos;var(--red_600)&apos; });
+										let additionalClasses = $(active.getView()).find(&apos;.additional_class&apos;);
+										if (additionalClasses !== undefined || additionalClasses.length &gt; 0) {
+											$(additionalClasses).css({ color: &apos;var(--red_600)&apos; });
+										};
+									};
+								} else {
+									presenter.resetAudioscripts();
+								};
+							};
+						});
+						observer.observe(scr, {
+							attributes: true,
+							attributeFilter: [&apos;class&apos;],
+							subtree: true,
+						});
+					};
+				};
+			};
+
+			// === Remove first highlighted Text module after TextAudio stopped playback ===
+			if (eventData.source == &apos;TxAud1&apos; &amp;&amp; eventData.item == &apos;end&apos;) {
+				let scripts = presenter.getPageModules(&apos;audio_script&apos;);
+				if (scripts !== undefined &amp;&amp; scripts.length &gt; 0) {
+					scripts.forEach(el =&gt; {
+						let text = presenter.playerController.getModule(el);
+						if (text) $(text.getView()).css({ color: &apos;var(--black)&apos; });
+					});
+				};
+
+			};
+
+			//
+			if (eventName == &apos;PageLoaded&apos; &amp;&amp; eventData.source != &apos;footer&apos;) {
+				presenter.deselectModules(&apos;Audio_Text&apos;);
+				presenter.hideTextAudioTexts(&apos;TxAud&apos;);
+			}
+
+			// === NEW NARRATION MODULES AND TEXT AUDIO MODULES ===
+			// console.log("eventData.source.indexOf ", eventData.source.indexOf('Audio_Text'));
+			if (eventData.source.indexOf(&apos;Audio_Text&apos;) &gt;= 0) {
+				var idx = parseInt(eventData.source.slice(10));
+				var modul = presenter.playerController.getModule(&apos;TxAud&apos; + idx);
+				if (modul) {
+					var el = modul.getView().querySelector(&apos;.textaudio-text&apos;);
+					if (eventData.value == &apos;1&apos;) {
+						if (el) $(el).css({ visibility: &apos;visible&apos;, height: &apos;&apos;, margin: &apos;&apos;, padding: &apos;&apos;
+						});
+					} else {
+						if (el) $(el).css({ visibility: &apos;hidden&apos;, height: &apos;0&apos;, margin: &apos;0&apos;, padding:
+									&apos;0&apos; });
+					}
+				}
+			}
+
+			if( eventName == &apos;Reset&apos; ){
+				var modul1 = presenter.playerController.getModule(&apos;Audio_Text1&apos;);
+				var modul2 = presenter.playerController.getModule(&apos;TxAud1&apos;);
+				if (modul1 &amp;&amp; modul2) {
+					modul1.deselect();
+					modul1.setVisibility(false);
+					modul2.setVisibility(false);
+				}
+			}
+
+
+
+
+			// textaudio visible false 시킬떄 하위 요소들도 visible false 처리
+			if (eventData.source.indexOf(&apos;SmPop1&apos;) &gt;= 0 &amp;&amp; eventData.value == &apos;0&apos;) {
+				var idx = parseInt(eventData.source.slice(-1));
+				var modul1 = presenter.playerController.getModule(&apos;Audio_Text&apos; + idx);
+				var modul2 = presenter.playerController.getModule(&apos;TxAud&apos; + idx);
+				if (modul1) {
+					modul1.deselect();
+					var el = modul2.getView().querySelector(&apos;.textaudio-text&apos;);
+					if (el) $(el).css({ visibility: &apos;hidden&apos;, height: &apos;0&apos;, margin: &apos;0&apos;, padding:
+								&apos;0&apos; });
+
+					el = modul2.getView().querySelector(&apos;.textaudio-volume-layer&apos;);
+					if (el) $(el).css({ display: &apos;none&apos;});
+				}
+			}
+
+		}
+
+		// === HELPERS ===
+		presenter.getPageModules = function (moduleName) {
+			var allModules = presenter.presentation.getPage(presenter.currentIndex).getModulesAsJS();
+			return allModules.filter((mod) =&gt; mod.indexOf(moduleName) == 0);
+		};
+		presenter.getModulesCount = function (moduleName) {
+			return presenter.getPageModules(moduleName).length;
+		};
+		presenter.deselectModules = function (moduleName) {
+			var modules = presenter.getPageModules(moduleName);
+			for (var modul of modules) {
+				var el = presenter.playerController.getModule(modul);
+				if (el) el.deselect();
+			}
+		};
+		presenter.hideModules = function (moduleName) {
+			var modules = presenter.getPageModules(moduleName);
+			for (var modul of modules) {
+				var el = presenter.playerController.getModule(modul);
+				if (el) el.hide();
+			}
+		};
+		presenter.showModules = function (moduleName) {
+			var modules = presenter.getPageModules(moduleName);
+			for (var modul of modules) {
+				var el = presenter.playerController.getModule(modul);
+				if (el) {
+					el.show();
+					if (!moduleName.includes(&apos;Feedback&apos;)) el.enable();
+				}
+			}
+		};
+		presenter.showModulesNoEnable = function (moduleName) {
+			var modules = presenter.getPageModules(moduleName);
+			for (var modul of modules) {
+				var el = presenter.playerController.getModule(modul);
+				if (el) el.show();
+			}
+		};
+
+		presenter.resetAudioscripts = function () {
+			let scripts = presenter.getPageModules(&apos;audio_script&apos;);
+			if (scripts.length &gt; 0) {
+				scripts.forEach(el =&gt; {
+					let text = presenter.playerController.getModule(el);
+					if (text) {
+						$(text.getView()).css({ color: &apos;&apos; });
+						let additionalClasses = $(text.getView()).find(&apos;.additional_class&apos;);
+						if (additionalClasses !== undefined || additionalClasses.length &gt; 0) {
+							$(additionalClasses).css({ color: &apos;&apos; });
+						};
+					};
+				});
+			};
+		};
+
+		presenter.hideTextAudioTexts = function (name) {
+			var moduleNames = presenter.getPageModules(name);
+			for (var modul of moduleNames) {
+				var TA = presenter.playerController.getModule(modul);
+				if (TA) {
+					var el = TA.getView().querySelector(&apos;.textaudio-text&apos;);
+					if (el) $(el).css({ visibility: &apos;hidden&apos;, height: &apos;0&apos;, margin: &apos;0&apos;, padding:
+								&apos;0&apos; });
+				}
+			}
+		};
+
+		presenter.destroy = function (event) {
+			presenter.view.removeEventListener(&apos;DOMNodeRemoved&apos;, presenter.destroy);
+			// if (presenter.playerController &amp;&amp; !presenter.playerController.isPlayerInCrossDomain()) {
+			// $(window.parent.document).unbind(&apos;scroll&apos;);
+			// }
+		};
+
+		return presenter;
+	}
+	</presenter>
+</addon>

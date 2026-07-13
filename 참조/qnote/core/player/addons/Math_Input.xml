@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><addon xmlns="http://icplayer.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Math_Input" xsi:schemaLocation="http://icplayer.com ../../tools/addon.xsd">
+    <model>
+        <property name="Answers" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="Answers2" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="Answers3" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="Answers4" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="AnswerJson" nameLabel="Math_Input_Answers" type="string"/>
+        <property name="group" nameLabel="Math_Input_Group" type="int"/>
+        <property name="type" nameLabel="module_tpye" type="int"/>
+        <property name="altText" nameLabel="Math_Input_altText" type="string"/>
+        <property name="Is Visible" nameLabel="Math_Input_is_visible" type="boolean"/>
+        <property name="Is Activity" nameLabel="Math_Input_is_activity" type="boolean"/>
+    </model>
+<css>math-field {
+    width: 100%;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+/*button {
+    border-radius: 8px;
+    padding: 8px;
+    margin: 8px 0;
+    font-size: 1em;
+    font-weight: bold;
+    font-family: system-ui;
+}
+p {
+    font-family: system-ui;
+    font-size: 1.5em;
+    padding: 8px;
+}*/
+#feedback {
+    font-family: system-ui;
+    font-size: 1.2em;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f0f0f0;
+}
+math-field::part(menu-toggle) {
+    display: none;
+}
+</css><view>&lt;math-field&gt;&lt;/math-field&gt;
+</view><preview>&lt;math-field&gt;&lt;/math-field&gt;
+</preview><presenter>function AddonMath_Input_create() {
+    // to create version on mauthor-dev use storage.googleapis URL
+    var presenter = function() {};
+    var eventBus, playerController, playerService;
+    var isMouseDown = false;
+    var isTouchDown = false;
+    var isMouseBlocked = false;
+
+    presenter.wasInitiated = false;
+    presenter.isVisibleOnStart = true;
+
+    presenter.run = function(view, model){
+        if(!presenter.wasInitiated) {
+            presenter.init(view, model);
+        }
+    };
+
+    presenter.createPreview = function(view, model){
+        if(!presenter.wasInitiated) {
+            presenter.init(view, model);
+            presenter.disableEvents();
+        }
+    };
+
+    presenter.init = function(view, model) {
+        presenter.view = view;
+        presenter.$view = $(view);
+        presenter.model = model;
+        presenter.isVisible = ModelValidationUtils.validateBoolean(model["Is Visible"]);
+        presenter.answer = model["Answer"];
+        presenter.answer2 = model["Answer2"];
+        presenter.answer3 = model["Answer3"];
+        presenter.answer4 = model["Answer4"];
+        presenter.answerJson = model["AnswerJson"];
+        presenter.group = model["group"];
+        presenter.type = model["type"];
+        presenter.isActivity = ModelValidationUtils.validateBoolean(model['Is Activity']);
+        presenter.currentAnswer = '';
+        presenter.view.firstChild.addEventListener('click', function (){});
+
+        presenter.wasInitiated = true;
+        presenter.isErrorMode = false;
+
+        const events = ["ShowAnswers", "HideAnswers"];
+        events.forEach((eventName) =&gt; {
+            eventBus.addEventListener(eventName, this);
+        });
+
+        //클릭시 이벤트
+
+        presenter.view.firstChild.addEventListener('focus', () =&gt; {
+            presenter.clickHandler();
+        });
+
+
+    };
+
+    presenter.setPlayerController = function(controller) {
+        playerController = controller;
+        eventBus = controller.getEventBus();
+    };
+
+
+    presenter.clickHandler = function(event) {
+        if (event !== undefined) {
+            event.stopPropagation();
+        }
+
+        const mathfield = presenter.view.firstChild;
+
+        if (presenter.isShowAnswersActive || presenter.isErrorMode) {
+            mathfield.readOnly = true;
+            return;
+        }
+
+        mathfield.readOnly = false;
+        mathVirtualKeyboard.visible = true;
+    };
+
+    presenter.onEventReceived = function (eventName, eventData) {
+        if (eventName == "ShowAnswers") {
+            presenter.showAnswers();
+        }
+
+        if (eventName == "HideAnswers") {
+            presenter.hideAnswers();
+        }
+
+    };
+
+
+    presenter.disableEvents = function () {
+        $(presenter.$view).css('pointer-events', 'none');
+    };
+
+    presenter.executeCommand = function(name, params) {
+        var commands = {
+            'show': presenter.show,
+            'hide': presenter.hide,
+            'showAnswers': presenter.showAnswers,
+            'hideAnswers': presenter.hideAnswers,
+        };
+        Commands.dispatch(commands, name, params, presenter);
+    };
+
+    presenter.setShowErrorsMode = function() {
+        presenter.isErrorMode = true;
+    };
+
+    presenter.setWorkMode = function() {
+        presenter.isErrorMode = false;
+    };
+
+    presenter.reset = function () {
+        presenter.isVisible ? presenter.show() : presenter.hide();
+        presenter.currentAnswer = '';
+        presenter.isShowAnswersActive = false;
+        presenter.isErrorMode = false;
+        presenter.view.firstChild.value = '';
+
+    };
+
+    presenter.getErrorCount = function(){
+        return 0;
+    };
+
+    presenter.getMaxScore = function(){
+        return presenter.isActivity ? 1 : 0;
+    };
+
+    presenter.getScore = function(){
+
+        var pageIndex = playerController.getCurrentPageIndex(),
+            ids = playerController.getPresentation().getPage(pageIndex).getModulesAsJS(),
+            modules = [];
+        var answerJson = presenter.answerJson;
+
+
+        // 기준이 되는 번호를 추출 (예: 'MInpt1' → 1)
+        const idNum = Number(presenter.$view[0].id.match(/\d+$/)[0]); // 숫자 추출
+
+        $.each(ids, function() {
+            var id = this.toString(),
+                currentModule = playerController.getModule(id);
+            const currentNumber = Number(id.match(/\d+$/)[0]); // 숫자 추출
+            if (currentModule &amp;&amp; currentModule.type !== undefined &amp;&amp; currentModule.type === 'mathInput'
+                &amp;&amp; currentModule.group === presenter.group &amp;&amp; currentNumber &lt; idNum) {
+                modules.push(currentModule);
+            }
+
+        });
+
+        const ce = MathfieldElement.computeEngine;
+        let inputValue = presenter.view.firstChild.value;
+        inputValue = presenter.cleanLatex(inputValue);
+
+        try {
+            // 정답 배열 구성
+            const answers = [
+                presenter.cleanLatex(presenter.answer),
+                presenter.cleanLatex(presenter.answer2),
+                presenter.cleanLatex(presenter.answer3),
+                presenter.cleanLatex(presenter.answer4),
+            ].filter(Boolean);
+
+            // 나보 이전에 같은 답을 썻는지 체크
+            for(const preModule of modules){
+                if(preModule.view.firstChild.value === presenter.view.firstChild.value){
+                    return  0;
+                }
+            }
+
+            let parsedAnswerJson = [];
+            if (answerJson &amp;&amp; answerJson.trim()) { // 빈 값인지 확인
+                try {
+                    parsedAnswerJson = JSON.parse(answerJson); // JSON 파싱
+
+                    if (Array.isArray(parsedAnswerJson.correctAnswers)) {
+                        for (const jsonAnswer of parsedAnswerJson.correctAnswers) {
+                            const inputCanonical = ce.parse(inputValue).canonical;
+                            const answerCanonical = ce.parse(jsonAnswer.trim()).canonical;
+
+                            if (inputCanonical.isSame(answerCanonical)) {
+                                return 1; // 일치하면 1 반환
+                            }
+                        }
+                    }
+                } catch (e) {
+                    //console.error("answerJson 파싱 오류:", e);
+                }
+            }
+
+            // 입력값이 어느 하나의 정답과 일치하는지 비교
+            for (const answer of answers) {
+                if (ce.parse(inputValue).canonical.isSame(ce.parse(answer).canonical)) {
+                    return 1; // 하나라도 일치하면 1 반환
+                }
+            }
+        }catch (e) {
+        }
+
+        return 0;
+    };
+
+    presenter.cleanLatex = function(latex) {
+        if (!latex) return '';
+
+        // 나중에 수식 비교 라이브러리를 도입해야 할 것 같다.
+        let cleaned = latex.trim()
+            .replace(/^\\\((.*)\\\)$/g, '$1')       // \(...\) → ... (전체를 감싸는 경우)
+            .replace(/\\dfrac/g, '\\frac')          // dfrac → frac 변경
+            .replace(/\\displaystyle/g, '')         // displaystyle 제거
+            .replace(/\\,/g, '')                    // 얇은 공백 제거
+            .replace(/\\limits/g, '')               // limits 제거
+            .replace(/\\nolimits/g, '')             // nolimits 제거
+            .replace(/\\textstyle/g, '')            // textstyle 제거
+            .replace(/\\scriptstyle/g, '')          // scriptstyle 제거
+            .replace(/\\scriptscriptstyle/g, '')    // scriptscriptstyle 제거
+            .replace(/\\large/g, '')    // large 제거
+            .replace(/\\mathrm\{([^}]*)\}/g, '$1')  // \mathrm{text} → text
+            .replace(/\\text\{([^}]*)\}/g, '$1')    // \text{text} → text
+            .replace(/\\mathbf\{([^}]*)\}/g, '$1')  // \mathbf{text} → text
+            .replace(/\\mathit\{([^}]*)\}/g, '$1')  // \mathit{text} → text
+            .replace(/\\,/g, '')                    // 얇은 공백 제거
+            .replace(/\s+/g, '')                    // 모든 공백 제거
+            // .replace(/^\{(.*)\}$/g, '$1');          // {...} → ... (전체를 감싸는 경우)
+
+        return cleaned;
+    }
+
+    presenter.getState = function() {
+        return JSON.stringify({
+            isVisible: presenter.isVisible,
+            currentAnswer: presenter.view.firstChild.value ? presenter.view.firstChild.value : presenter.currentAnswer,
+            answer: presenter.answer,
+        });
+    };
+
+    presenter.setState = function(stateString){
+        if (ModelValidationUtils.isStringEmpty(stateString)) return;
+
+        var state = JSON.parse(stateString);
+        presenter.view.firstChild.value = state.currentAnswer;
+        presenter.currentAnswer = state.currentAnswer;
+        if (state.isVisible) {
+            presenter.show();
+        } else {
+            presenter.hide();
+        }
+
+    };
+
+    presenter.show = function() {
+        presenter.setVisibility(true);
+        presenter.isVisible = true;
+    };
+
+    presenter.hide = function() {
+        presenter.setVisibility(false);
+        presenter.isVisible = false;
+    };
+
+    presenter.setVisibility = function(isVisible) {
+        presenter.$view.css("visibility", isVisible ? "visible" : "hidden");
+    };
+
+    presenter.showAnswers = function () {
+        if (!presenter.isActivity){
+            return;
+        }
+
+        presenter.isShowAnswersActive = true;
+        presenter.currentAnswer = presenter.view.firstChild.value;
+        presenter.view.firstChild.value = presenter.answer;
+
+
+    };
+
+    presenter.hideAnswers = function () {
+        if(!presenter.isActivity || !presenter.isShowAnswersActive) {
+            return;
+        }
+        presenter.isShowAnswersActive = false;
+        presenter.view.firstChild.value = presenter.currentAnswer;
+
+    };
+
+    return presenter;
+
+}
+</presenter></addon>

@@ -1,0 +1,2166 @@
+@font-face {
+  font-family: "Noto Sans Korean";
+  font-weight: 100;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Thin.eot?") format("eot"),
+    url("../../fonts/NotoSans-Thin.otf") format("opentype"),
+    url("../../fonts/NotoSans-Thin.woff") format("woff"),
+    url("../../fonts/NotoSans-Thin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Korean";
+  font-weight: 200;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Light.eot?") format("eot"),
+    url("../../fonts/NotoSans-Light.otf") format("opentype"),
+    url("../../fonts/NotoSans-Light.woff") format("woff"),
+    url("../../fonts/NotoSans-Light.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Korean";
+  font-weight: 300;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-DemiLight.eot?") format("eot"),
+    url("../../fonts/NotoSans-DemiLight.otf") format("opentype"),
+    url("../../fonts/NotoSans-DemiLight.woff") format("woff"),
+    url("../../fonts/NotoSans-DemiLight.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Korean";
+  font-weight: 400;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Regular.eot?") format("eot"),
+    url("../../fonts/NotoSans-Regular.otf") format("opentype"),
+    url("../../fonts/NotoSans-Regular.woff") format("woff"),
+    url("../../fonts/NotoSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Korean";
+  font-weight: 500;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Medium.eot?") format("eot"),
+    url("../../fonts/NotoSans-Medium.otf") format("opentype"),
+    url("../../fonts/NotoSans-Medium.woff") format("woff"),
+    url("../../fonts/NotoSans-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Korean";
+  font-weight: 700;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Black.eot?") format("eot"),
+    url("../../fonts/NotoSans-Black.otf") format("opentype"),
+    url("../../fonts/NotoSans-Black.woff") format("woff"),
+    url("../../fonts/NotoSans-Black.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Korean";
+  font-weight: 900;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Bold.eot?") format("eot"),
+    url("../../fonts/NotoSans-Bold.otf") format("opentype"),
+    url("../../fonts/NotoSans-Bold.woff") format("woff"),
+    url("../../fonts/NotoSans-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "NanumSquareRoundB";
+  src:
+    url("../../fonts/NanumSquareRoundB.woff") format("woff"),
+    url("../../fonts/NanumSquareRoundB.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "나눔스퀘어라운드 Bold";
+  src:
+    url("../../fonts/NanumSquareRoundB.woff") format("woff"),
+    url("../../fonts/NanumSquareRoundB.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "NanumSquareRoundEB";
+  src:
+    url("../../fonts/NanumSquareRoundEB.woff") format("woff"),
+    url("../../fonts/NanumSquareRoundEB.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "나눔스퀘어라운드 ExtraBold";
+  src:
+    url("../../fonts/NanumSquareRoundEB.woff") format("woff"),
+    url("../../fonts/NanumSquareRoundEB.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "NanumSquareRound";
+  src:
+    url("../../fonts/NanumSquareRoundR.woff") format("woff"),
+    url("../../fonts/NanumSquareRoundR.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "나눔스퀘어라운드";
+  src:
+    url("../../fonts/NanumSquareRoundR.woff") format("woff"),
+    url("../../fonts/NanumSquareRoundR.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "VAGRounded BT";
+  src:
+    url("../../fonts/VAGRoundedBT.woff") format("woff"),
+    url("../../fonts/VAGRoundedBT.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "VAGRoundedBT";
+  src:
+    url("../../fonts/VAGRoundedBT.woff") format("woff"),
+    url("../../fonts/VAGRoundedBT.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "NanumMyeongjoExtraBold";
+  src: url("../../fonts/NanumMyeongjoExtraBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "NanumMyeongjoBold";
+  src: url("../../fonts/NanumMyeongjoBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "NanumGothic";
+  src:
+    url("../../fonts/NanumGothic.woff") format("woff"),
+    url("../../fonts/NanumGothic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "NanumGothicExtraBold";
+  src:
+    url("../../fonts/NanumGothicExtraBold.woff") format("woff"),
+    url("../../fonts/NanumGothicExtraBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "SUIT-Bold";
+  src: url("../../fonts/SUIT-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "SUIT-SemiBold";
+  src: url("../../fonts/SUIT-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "SUIT-ExtraBold";
+  src: url(../../fonts/SUIT-ExtraBold.otf) format("opentype");
+}
+@font-face {
+  font-family: "KoPub Batang_Pro Bold";
+  src: url(../../fonts/KoPub_Batang_Pro_Bold.otf) format("opentype");
+}
+@font-face {
+  font-family: "TmoneyRoundWindExtraBold";
+  src: url(../../fonts/TmoneyRoundWindExtraBold.otf) format("opentype");
+}
+@font-face {
+  font-family: "GmarketSansBold";
+  src: url(../../fonts/GmarketSansBold.otf) format("opentype");
+}
+@font-face {
+  font-family: "VarelaRound-Regular";
+  src: url(../../fonts/VarelaRound-Regular.otf) format("opentype");
+}
+@font-face {
+  font-family: "DX해서TypeM M";
+  src: url(../../fonts/DXHaeseoTypeMM.ttf) format("opentype");
+}
+@font-face {
+  font-family: "DX해서Medium";
+  src: url(../../fonts/DX해서Medium.ttf) format("opentype");
+}
+@font-face {
+  font-family: "D2Coding";
+  src: url(../../fonts/D2Coding.ttf) format("opentype");
+}
+@font-face {
+  font-family: "D2CodingBold";
+  src: url(../../fonts/D2CodingBold.ttf) format("opentype");
+}
+
+@font-face {
+  font-family: "MiraenSonYunaV22";
+  src: url(../../fonts/MiraenSonYunaV22.woff2) format("opentype");
+}
+
+font[face="MiraenSonYunaV22"] {
+  font-family: "MiraenSonYunaV22";
+}
+
+@font-face {
+  font-family: "MiraendaekyoVDotum";
+  src: url(../../fonts/MiraendaekyoVDotum.woff2) format("opentype");
+}
+
+font[face="MiraendaekyoVDotum"] {
+  font-family: "MiraendaekyoVDotum";
+}
+
+@font-face {
+  font-family: "MiraenJiwonV17";
+  src: url(../../fonts/MiraenJiwonV17.woff2) format("opentype");
+}
+
+font[face="MiraenJiwonV17"] {
+  font-family: "MiraenJiwonV17";
+}
+
+@font-face {
+  font-family: "MiraenJungahV19";
+  src: url(../../fonts/MiraenJungahV19.woff2) format("opentype");
+}
+
+font[face="MiraenJungahV19"] {
+  font-family: "MiraenJungahV19";
+}
+
+@font-face {
+  font-family: "MiraenSeraV20";
+  src: url(../../fonts/MiraenSeraV20.woff2) format("opentype");
+}
+
+font[face="MiraenSeraV20"] {
+  font-family: "MiraenSeraV20";
+}
+
+@font-face {
+  font-family: "MiraenSieunV18";
+  src: url(../../fonts/MiraenSieunV18.woff2) format("opentype");
+}
+
+font[face="MiraenSieunV18"] {
+  font-family: "MiraenSieunV18";
+}
+
+@font-face {
+  font-family: "MiraenKimBobinV22";
+  src: url(../../fonts/MiraenKimBobinV22.woff) format("opentype");
+}
+
+font[face="MiraenKimBobinV22"] {
+  font-family: "MiraenKimBobinV22";
+}
+
+@font-face {
+  font-family: "SUIT-Medium";
+  font-weight: 100 900;
+  src: url(../../fonts/SUIT-Variable-Medium.woff2) format("opentype");
+}
+
+@font-face {
+  font-family: "SUIT-Variable-Medium";
+  src: url(../../fonts/SUIT-Variable-Medium.woff2) format("opentype");
+}
+
+/** Mathjax 포트  **/
+@font-face {
+  font-family: "STIXMathJax_Alphabets";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Alphabets-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Alphabets-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Alphabets-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Alphabets-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Alphabets-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Alphabets-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Alphabets-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Arrows";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Arrows-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Arrows-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Arrows-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_DoubleStruck";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_DoubleStruck-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_DoubleStruck-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_DoubleStruck-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_DoubleStruck-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_DoubleStruck-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_DoubleStruck-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_DoubleStruck-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Fraktur";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Fraktur-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Fraktur-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Fraktur-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Latin";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Latin-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Latin-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Latin-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Latin-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Latin-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Latin-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Latin-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Main";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Main-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Main-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Main-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Main-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Main-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Main-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Main-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Marks";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Marks-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Marks-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Marks-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Marks-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Marks-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Marks-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Marks-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Misc";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Misc-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Misc-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Misc-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Misc-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Misc-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Misc-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Misc-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Monospace";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Monospace-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Normal-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Normal-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Normal-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Normal-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Normal-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Normal-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Operators";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Operators-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Operators-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Operators-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_SansSerif";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_SansSerif-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_SansSerif-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_SansSerif-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_SansSerif-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_SansSerif-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_SansSerif-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_SansSerif-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Script";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Script-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Script-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Script-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Script-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Script-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Shapes";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Shapes-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Shapes-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Shapes-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Shapes-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Shapes-BoldItalic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Size1";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Size1-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Size2";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Size2-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Size3";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Size3-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Size4";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Size4-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Size5";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Size5-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Symbols";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Symbols-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Symbols-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Symbols-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Variants";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Variants-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Variants-Italic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Variants-Italic.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Variants-Bold";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Variants-Bold.woff") format("woff");
+}
+@font-face {
+  font-family: "STIXMathJax_Variants-BoldItalic";
+  src: url("../../javascript/Mathjax/fonts/HTML-CSS/STIX-Web/woff/STIXMathJax_Variants-BoldItalic.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Noto Sans Kr";
+  font-weight: 100;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Thin.eot?") format("eot"),
+    url("../../fonts/NotoSans-Thin.otf") format("opentype"),
+    url("../../fonts/NotoSans-Thin.woff") format("woff"),
+    url("../../fonts/NotoSans-Thin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Kr";
+  font-weight: 200;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Light.eot?") format("eot"),
+    url("../../fonts/NotoSans-Light.otf") format("opentype"),
+    url("../../fonts/NotoSans-Light.woff") format("woff"),
+    url("../../fonts/NotoSans-Light.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Kr";
+  font-weight: 300;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-DemiLight.eot?") format("eot"),
+    url("../../fonts/NotoSans-DemiLight.otf") format("opentype"),
+    url("../../fonts/NotoSans-DemiLight.woff") format("woff"),
+    url("../../fonts/NotoSans-DemiLight.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Kr";
+  font-weight: 400;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Regular.eot?") format("eot"),
+    url("../../fonts/NotoSans-Regular.otf") format("opentype"),
+    url("../../fonts/NotoSans-Regular.woff") format("woff"),
+    url("../../fonts/NotoSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Kr";
+  font-weight: 500;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Medium.eot?") format("eot"),
+    url("../../fonts/NotoSans-Medium.otf") format("opentype"),
+    url("../../fonts/NotoSans-Medium.woff") format("woff"),
+    url("../../fonts/NotoSans-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Kr";
+  font-weight: 700;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Black.eot?") format("eot"),
+    url("../../fonts/NotoSans-Black.otf") format("opentype"),
+    url("../../fonts/NotoSans-Black.woff") format("woff"),
+    url("../../fonts/NotoSans-Black.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Kr";
+  font-weight: 900;
+  font-style: normal;
+  src:
+    url("../../fonts/NotoSans-Bold.eot?") format("eot"),
+    url("../../fonts/NotoSans-Bold.otf") format("opentype"),
+    url("../../fonts/NotoSans-Bold.woff") format("woff"),
+    url("../../fonts/NotoSans-Bold.woff2") format("woff2");
+}
+
+body {
+  font-family: "Noto Sans Korean", sans-serif;
+}
+input,
+div {
+  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box; /* Firefox, other Gecko */
+  box-sizing: border-box;
+  color: #000000;
+  /*      height: inherit;*/
+}
+
+#_QPlayer input,
+#_QPlayer textarea {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  height: inherit;
+  padding: 0 5px !important;
+  opacity: 1;
+}
+
+pre {
+  font-family: "SUIT-Bold", "Nanum Barun Gothic YetHangul", sans-serif;
+  font-size: 40px;
+}
+
+:root {
+  /*    --scaleable-width : 1120px;*/
+  /*--scaleable-width : 1130px;*/
+  --scaleable-width: 1020px;
+  /*--popup-width : 1120px;*/
+  --popup-width: 1000px;
+  /*    --scaleable-height : 840px;*/
+  --scaleable-height: 100%;
+  /*--scaleable-padding-top : 42px;*/
+  --scaleable-padding-top: 0px;
+  --authtool-height: 30px;
+  --authtool-height2: 80px;
+  --div-top-padding: 0px;
+  --popup-top-padding: 70px;
+  --menu-height: 100x;
+}
+
+.icplayer {
+  display: table;
+  /*해당 값이 있어야 icplayer이 중앙에 위치함*/
+  margin: 0 auto;
+  padding-left: 20px;
+  /* background: repeating-linear-gradient(90deg, #000000, #ffffff 1px, #ffffff 0, #ffffff 10px); */
+  /*margin: 0 auto;*/
+}
+
+.grid_view {
+  background-size:
+    10px,
+    40px,
+    10px 10px,
+    40px 40px;
+  background-image: linear-gradient(90deg, #00000010 1px, transparent 1px), linear-gradient(90deg, #00000010 1px, transparent 1px), linear-gradient(#00000010 1px, transparent 1px), linear-gradient(#00000010 1px, transparent 1px);
+}
+
+.pull-left {
+  float: left;
+}
+.clear {
+  clear: both;
+}
+
+#viewer_container::-webkit-scrollbar,
+.question::-webkit-scrollbar,
+.top_panel::-webkit-scrollbar,
+.solve::-webkit-scrollbar,
+.scroll_contents::-webkit-scrollbar {
+  width: 20px;
+  /*    width: 0px;*/
+}
+
+.scroll_contents::-webkit-scrollbar {
+  width: 20px; /* 스크롤바의 너비 */
+}
+
+#viewer_container::-webkit-scrollbar-thumb,
+.question::-webkit-scrollbar-thumb,
+.top_panel::-webkit-scrollbar-thumb,
+.solve::-webkit-scrollbar-thumb,
+.scroll_contents::-webkit-scrollbar-thumb {
+  height: 30%; /* 스크롤바의 길이 */
+  /* background: #818080; 스크롤바의 색상 */
+  background: #c4c4c4; /* 스크롤바의 색상 */
+  border-radius: 22px;
+  background-clip: padding-box;
+  border: 6px solid transparent;
+}
+
+#viewer_container::-webkit-scrollbar-track,
+.question::-webkit-scrollbar-track,
+.top_panel::-webkit-scrollbar-track,
+.solve::-webkit-scrollbar-track,
+.scroll_contents::-webkit-scrollbar-track {
+  border-radius: 10px;
+  /* background: #c4c4c4;  스크롤바 뒷 배경 색상 */
+  background: transparent; /*스크롤바 뒷 배경 색상*/
+  /*    background: #ff0000; /*스크롤바 뒷 배경 색상*/
+}
+
+.underline_math {
+  text-decoration: none;
+  border-bottom: solid 3px #000000;
+  padding-bottom: 2px;
+}
+
+.authtool {
+  height: var(--authtool-height);
+  display: none;
+  padding: 5px;
+  background-color: #008270;
+  text-align: center;
+  align-items: center;
+  color: #ffffff;
+}
+
+.authtool2 {
+  height: var(--authtool-height2);
+  display: none;
+  padding: 5px;
+  background-color: #008270;
+  text-align: center;
+  align-items: center;
+  color: #ffffff;
+}
+.p_authtool {
+  text-align: left;
+  min-width: 100px;
+  font-family: "SUIT-Bold", "Nanum Barun Gothic YetHangul", sans-serif;
+  font-size: 24px;
+  padding-left: 10px;
+}
+/*
+.ui-keyboard-input-current{
+  border-color:#ffd646;
+}*/
+
+#scaleable-wrapper {
+  /*        left: 0;*/
+  position: absolute;
+  width: var(--scaleable-width);
+  height: var(--scaleable-height);
+  /*        display: flex;*/
+  display: none;
+  /*        padding-bottom: 200px;*/
+  flex-direction: column;
+  box-sizing: border-box;
+  align-items: center;
+  /*        padding-top: var(--scaleable-padding-top);
+/*        background: #fff;*/
+  box-sizing: border-box;
+  /*border-radius: 32px 0 0 0;*/
+  overflow: hidden;
+  /*        padding-right: 13px;*/
+  /*  padding:30px 0;*/
+}
+
+#viewer_container {
+  width: var(--scaleable-width);
+  background: #fff;
+  overflow-y: overlay;
+  overflow-x: hidden;
+  /*      scrollbar-gutter: stable both-edges;*/
+  /*      padding-left: 25px;*/
+}
+
+.viewer-top {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 500px;
+  height: var(--scaleable-padding-top);
+  /*      background: #ffffff;*/
+}
+
+#viewer_container:after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -2px;
+  width: 50px;
+  height: 50px;
+  /*      background: url(../../../assets/bg.png) center top/ 100% auto no-repeat;*/
+}
+
+.without-after-element:after {
+  visibility: hidden;
+  /* width: 1220px;
+    background: #fff;
+    padding: 0px 25px 0px 25px;
+    height: 100%;*/
+}
+
+.div_top_padding {
+  /*padding-top: var(--div-top-padding);*/
+  /*    background-color:#F2F2F2;*/
+}
+
+.question {
+  /*  padding-bottom:75px;*/
+  /*      background-color:#f0f0f0;*/
+  /*      background-color:#ffffff;*/
+  /*     border: 1px solid #00000050;*/
+  /*      border-radius: 22px;*/
+  /*      box-sizing: border-box;*/
+  /*      width: var(--scaleable-width);*/
+  /*      -webkit-nbsp-mode: space;*/
+  /*      overflow: scroll;*/
+}
+
+.ic_page .ic_image img {
+  vertical-align: top;
+}
+
+img.external-link-button-image {
+  max-width: 100%;
+}
+
+#_QPlayer textarea {
+  line-height: initial !important;
+  resize: none;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  font-family: "SUIT-SemiBold", sans-serif;
+  font-size: 40px;
+  z-index: 1000;
+}
+
+#popup_solve.popup-on {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+#popup_solve.popup-on .popup_contents {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 868px;
+  height: 657px;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  overflow: auto;
+  border-radius: 0;
+}
+
+#popup_solve.popup-on .popup_contents .scroll_container {
+  height: 100%;
+  overflow: auto;
+}
+#popup_solve.popup-on .popup_contents .dotLine {
+  display: none;
+}
+
+#popup_solve.popup-on .popup_contents .scroll_container::-webkit-scrollbar {
+  background: transparent;
+  width: 6px;
+}
+
+#popup_solve.popup-on .popup_contents .scroll_container::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 0;
+}
+
+/*#popup_solve .scroll_inner .panswer, #popup_solve .scroll_inner .psolve {*/
+/*    width: 760px;*/
+/*}*/
+
+#popup_solve.popup-on .popup_contents .horizontal {
+  padding: 48px 10px 24px;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fff;
+}
+
+#popup_solve.popup-on .popup_contents .horizontal .player {
+  transform-origin: left top;
+}
+#popup_solve.popup-on .popup_contents .horizontal .player .ic_page {
+  background: transparent;
+}
+#popup_solve.popup-on .popup_contents .horizontal .font_bold {
+  padding-left: 27px;
+  color: #009685;
+  font-size: 29.5px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 32px */
+  letter-spacing: -0.64px;
+}
+
+#popup_solve.popup-on .popup_contents .scroll_inner {
+  height: auto;
+  min-height: 100%;
+  /*    background:#f9f9f9;*/
+}
+
+#popup_solve.popup-on .popup_contents .psolve {
+  max-width: 750px;
+}
+
+#popup_solve.popup-on .popup_contents .horizontal.s-horizon {
+  background: #f9f9f9;
+  min-height: 392px;
+}
+
+#popup_solve.popup-on .scroll_contents {
+  padding-left: 0;
+  min-height: 496px;
+}
+
+#popup_solve.popup-on .closeBtn {
+  right: 5px;
+  top: 5px;
+  width: 28px;
+  height: 28px;
+  background-image: url("../../../assets/icon_close.svg");
+}
+
+#popup_solve.popup-on .scroll_inner {
+  padding: 0;
+}
+
+#popup_solve.popup-on .scroll_inner .slideLine {
+  margin: 0;
+}
+
+.popup-on {
+  display: flex;
+  width: 100%;
+  height: auto;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  font-family: "SUIT-SemiBold", sans-serif;
+  font-size: 29.5px;
+  z-index: 1000;
+  overflow: hidden;
+  align-items: flex-end;
+  justify-content: flex-end;
+  /* min-height: 50vh; */
+}
+
+.popup_contents {
+  position: relative;
+  bottom: 0px;
+  left: 0px;
+  width: 100%;
+  max-height: 520px;
+  padding: var(--popup-top-padding) 0 30px;
+  margin-top: 10px;
+  border-radius: 50px 50px 0 0;
+  /*      box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;*/
+  /*      box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;*/
+  /*      box-shadow: rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;*/
+  /*            box-shadow: rgb(0 0 0 / 40%) 0px 4px 16px, rgb(0 0 0 / 40%) 0px 8px 32px;*/
+  /*      box-shadow: 0px -3px 12px -3px rgb(0 0 0 / 30%);*/
+  /*      box-shadow: 0px 0px 10px 5px rgb(0 0 0 / 20%);*/
+  box-shadow: 0px -4px 6px rgb(0 0 0 / 16%);
+  background-color: #fff;
+  box-sizing: border-box;
+  color: #666666;
+  text-align: justify;
+  z-index: 1000;
+  overflow: hidden;
+  overflow: auto;
+}
+
+.step-name {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  color: #5a371e;
+  width: 151px;
+  height: 40px;
+  margin-bottom: 8px;
+  font-family: "SUIT-Bold", "Nanum Barun Gothic YetHangul", sans-serif;
+  margin-left: 90px;
+  background: url(../../../assets/tape_bg.png) center/ 100% auto no-repeat;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 30px;
+  height: 30px;
+  background: url(../../../assets/button/close_popup_btn_gray.svg) center/ 100% auto no-repeat;
+  z-index: 1001;
+  cursor: pointer;
+}
+
+.font_bold {
+  font-family: "SUIT-BOLD", "Nanum Barun Gothic YetHangul";
+  color: #02010f;
+}
+
+.dotLine {
+  width: 100%;
+  height: 2px;
+  margin: 10px 0 10px;
+  border-bottom: 2px solid #e6e6e6;
+  box-sizing: border-box;
+}
+
+.scroll_container {
+  /* padding: 42px 30px !important; */
+  overflow-y: hidden;
+  overflow-x: hidden;
+}
+
+.scroll_inner {
+  /*        padding-right: 25px;*/
+  padding-right: 15px;
+  /* height: 1000px; */
+}
+
+.doublestate-button-text,
+.doublestate-button-image {
+  max-width: 100%;
+}
+
+.scroll_contents {
+  /*        height: 850px;*/
+  /*        height: 100%;*/
+  padding-right: 13px;
+  /*        padding-left: 50px;*/
+  padding-left: 45px;
+  overflow-y: overlay;
+  overflow-x: hidden;
+  line-height: 1.4;
+  font-size: 38px;
+}
+
+.comment_char {
+  display: none;
+  font-family: "SUIT-BOLD", "Nanum Barun Gothic YetHangul";
+  position: fixed;
+  bottom: 10px;
+  /*        left: 50%;*/
+  /* width: 102px; */
+  /*        height: 50px;*/
+  /*        margin-left: -51px;*/
+  background-color: #5a371e;
+  color: #fff;
+  /* background: url(../images/button/comment_btn.svg) center/ 100% auto no-repeat; */
+  z-index: 1;
+  text-align: center;
+  border-radius: 40px;
+  padding: 2px 20px;
+  border: 4px solid #412f21;
+  margin: 0 auto;
+  /*        transform: translateX(-50%);*/
+  font-size: 34px;
+  cursor: pointer;
+}
+
+/*.scroll_contents p{
+  display:inline;
+}*/
+
+.horizontal {
+  display: flex;
+  justify-content: left;
+  align-items: flex-start;
+}
+
+.vertical {
+  display: table-cell;
+}
+
+#marking {
+  display: block;
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  top: 0px;
+  left: 20px;
+}
+
+.marking_correct_jimun,
+.marking_incorrect_jimun,
+.marking_triangle_jimun {
+  display: block;
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  top: 0px;
+  left: 20px;
+}
+
+.marking_correct,
+.marking_incorrect,
+.marking_triangle {
+  display: block;
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  top: 90px;
+  left: 20px;
+}
+
+.psolve {
+  height: 600px;
+  padding-right: 25px;
+  text-align: left;
+  line-height: 1.4;
+  width: 100%;
+  display: none;
+  font-family: "SUIT-SemiBold", sans-serif;
+  font-size: 29.5px;
+  margin-top: 0px;
+  /*      word-wrap: break-word;*/
+}
+
+.panswer {
+  padding-right: 25px;
+  text-align: left;
+  line-height: 1.4;
+  width: 950px;
+  display: none;
+  word-wrap: break-word;
+  font-family: "SUIT-SemiBold", sans-serif;
+  font-size: 29.5px;
+  /*      background-color: #ff0000;*/
+}
+.marking_correct,
+.marking_correct_jimun {
+  background: url(../../../assets/marking/marking_correct_icon.svg) center/ 100% auto no-repeat;
+}
+.marking_incorrect,
+.marking_incorrect_jimun {
+  background: url(../../../assets/marking/marking_incorrect_icon.svg) center/ 100% auto no-repeat;
+}
+.marking_triangle,
+.marking_triangle_jimun {
+  height: 75px;
+  background: url(../../../assets/marking/marking_star_icon.svg) center/ 100% auto no-repeat;
+}
+
+.answerImage {
+  display: none;
+  max-width: 930px;
+  height: auto;
+}
+
+.solveImage {
+  display: none;
+  max-width: 940px;
+  height: auto;
+}
+
+.solveMovie {
+  background: url(../../../assets/solve_movie.png) center/ 100% auto no-repeat;
+  width: 188px;
+  height: 70px;
+  padding: 0;
+  border: none;
+}
+
+/*.bottomBar{
+    background-color:#ffffff; 
+    height:80px !important; 
+    width:100% !important; 
+    position:absolute; 
+    bottom:0%;
+  }*/
+
+.topButton {
+  height: 30px;
+  /*      font-size: 14px;*/
+  color: #000;
+  border: 1px solid #d9d9d9;
+  background-color: #f2f4f7;
+  border-radius: 6px;
+  margin: 0px 5px 0px 5px;
+  padding: 0px 9px;
+  box-sizing: border-box;
+  min-width: 70px;
+}
+
+.selected_bg {
+  background-color: #06c681;
+}
+
+.MathJax_Display {
+  text-align: left !important;
+  font-family: "SUIT-Bold", "Nanum Barun Gothic YetHangul", sans-serif;
+}
+
+.mtext > span {
+  font-family: "SUIT-Bold", "Nanum Barun Gothic YetHangul", sans-serif !important;
+}
+
+#title_bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  width: 100%;
+  background-color: #e0eded;
+}
+#title_bar div:not(.frequent_detail) {
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+#title_bar div h1 {
+  position: relative;
+  margin: 0;
+  padding-right: 20px;
+  margin-right: 20px;
+  display: none;
+}
+#title_bar div h1::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: #b8d6d6;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+#title {
+  width: calc(100% - 100px);
+  font-size: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  font-family: "SUIT-Bold", "Nanum Barun Gothic YetHangul", "Apple SD Gothic Neo", sans-serif;
+}
+.frequent_detail {
+  position: absolute;
+  top: 60px;
+  z-index: 111;
+  left: 250px;
+  max-width: 950px;
+  padding: 10px 20px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #000;
+}
+#title_btn {
+  min-width: 78px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border: 2px solid #1e9fa7;
+  border-radius: 100px;
+  padding: 0 12px;
+  color: #1e9fa7;
+  size: 16px;
+  font-weight: bold;
+  margin-right: 12px;
+  background: transparent;
+  white-space: nowrap;
+  font-family: "SUIT-Bold", "Nanum Barun Gothic YetHangul", sans-serif;
+}
+#exit_btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  background: url(../../../assets/btn_exit.svg) no-repeat;
+  border: none;
+  margin-right: 30px;
+}
+
+#bottom_bar {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  bottom: 0;
+  width: 100%;
+  height: 78px;
+  justify-content: space-between;
+  border-top: 1px solid #e6e6e6;
+  background-color: #ffffff;
+  z-index: 1;
+}
+#bottom_bar::before {
+  content: "";
+  display: block;
+  width: var(--scaleable-width);
+  height: 40px;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  position: absolute;
+  background: linear-gradient(360deg, rgba(159, 159, 159, 0.5) 0%, rgba(0, 212, 255, 0) 100%);
+  z-index: 0;
+  max-width: 100%;
+}
+
+#btn_prev {
+  width: 60px;
+  height: 60px;
+  background: url(../../../assets/btn_left.svg);
+  border: none;
+  margin-left: 30px;
+  margin-right: auto;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+#btn_prev.disabled {
+  background-image: url(../../../assets/btn_left_disabled.svg);
+  opacity: 1;
+}
+#btn_next {
+  width: 60px;
+  height: 60px;
+  background: url(../../../assets/btn_right.svg);
+  border: none;
+  margin-right: 30px;
+  margin-left: auto;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+#btn_next.disabled {
+  background-image: url(../../../assets/btn_right_disabled.svg);
+  opacity: 1;
+}
+#btn_check {
+  width: 180px;
+  height: 50px;
+  background: url(../../../assets/btn_check.svg);
+  border: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: none;
+}
+
+#btn_hint {
+  display: none;
+  width: 180px;
+  height: 50px;
+  background: url(../../../assets/btn_solve.svg);
+  border: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+#btn_bottomClose {
+  /* display: none; */
+  width: 180px;
+  height: 50px;
+  background: url(../../../assets/btn_close_bot.svg);
+  border: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/*모달 팝업 영역 스타일링*/
+.modal {
+  /*팝업 배경*/
+  display: none; /*평소에는 보이지 않도록*/
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.5);
+}
+.modal .modal_popup {
+  /*팝업*/
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px;
+  background: #ffffff;
+  width: 608px;
+  height: 329px;
+  padding: 72px 0px 44px 0px;
+  gap: 0px;
+  border-radius: 24px;
+  opacity: 0px;
+  box-shadow: 4px 12px 24px 0px #00000014;
+}
+
+.modal .modal_popup .msg {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 39.2px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.modal.on {
+  display: block;
+}
+
+.div_horizontal {
+  flex-direction: row;
+  align-items: center;
+  display: flex;
+  padding-top: 40px;
+  justify-content: center;
+  width: 100%;
+}
+.modal .modal_popup button:hover,
+#btn_prev:hover,
+#btn_next:hover,
+#btn_check:hover,
+#btn_hint:hover {
+  filter: drop-shadow(0px 6px 4px rgba(0, 0, 0, 0.2));
+}
+.modal .modal_popup .cancel_btn {
+  width: 236px;
+  height: 80px;
+  border-radius: 100px;
+  margin-right: 15px;
+  background: #a7adb6;
+  color: #ffffff;
+  border: none;
+  font-size: 28px;
+  font-weight: bold;
+}
+.modal .modal_popup .close_btn_x {
+  width: 48px;
+  height: 48px;
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  border: 0;
+  background: url(../../../assets/btn_close.svg) no-repeat;
+}
+
+.modal .modal_popup .close_btn {
+  width: 236px;
+  height: 80px;
+  border-radius: 100px;
+  background: #1e9fa7;
+  color: #ffffff;
+  border: none;
+  font-size: 28px;
+  font-weight: bold;
+}
+#popup_solve .font_bold {
+  font-weight: bold;
+  color: #1e9fa7;
+  line-height: 1.5;
+}
+/* #popup_solve .psolve{
+  font-weight:bold;
+} */
+.isMobile #title_btn {
+  display: none;
+}
+.isMobile #title_bar {
+  height: 120px;
+  padding: 0 32px;
+}
+.isMobile #title_bar div h1 {
+  height: auto;
+  flex-shrink: 0;
+  margin-right: 24px;
+  line-height: 1;
+}
+.isMobile #title_bar div h1 img {
+  width: 100%;
+  height: auto;
+}
+.isMobile #title {
+  font-size: 24px;
+  width: 100%;
+}
+.isMobile #title_bar div:not(.frequent_detail) {
+  width: 100%;
+  padding: 0 0 0 30px;
+}
+
+.isMobile #bottom_bar {
+  height: 120px;
+  padding: 0 32px;
+}
+.isMobile #btn_prev,
+.isMobile #btn_next {
+  margin: 0;
+  width: 88px;
+  height: 88px;
+}
+.isMobile #btn_check,
+.isMobile #btn_hint,
+.isMobile #btn_bottomClose {
+  width: 232px;
+  height: 72px;
+}
+@media screen and (max-width: 819px) {
+  #title_bar {
+    height: 120px;
+  }
+  #title_bar div h1 {
+    padding: 0;
+    margin-right: 24px;
+    display: inline-block;
+    height: auto;
+    width: 114px;
+    flex-shrink: 0;
+    line-height: 0;
+    display: none;
+  }
+  #title_bar div h1 img {
+    width: 100%;
+    height: auto;
+    vertical-align: top;
+  }
+  #title_bar div h1::after {
+    display: none;
+  }
+  #title_bar #title_btn {
+    display: none;
+  }
+  #title {
+    font-size: 24px;
+    width: calc(100% - 80px);
+  }
+  .frequent_detail {
+    left: 12vw;
+    max-width: 74vw;
+  }
+  #exit_btn {
+    width: 3.125vw;
+    height: 3.125vw;
+    margin-right: 2.083vw;
+    background-size: cover;
+  }
+  #bottom_bar {
+    height: 120px;
+  }
+  #btn_prev,
+  #btn_next {
+    width: 88px;
+    height: 88px;
+    background-size: cover;
+  }
+  #btn_check,
+  #btn_hint,
+  #btn_bottomClose {
+    width: 232px;
+    height: 72px;
+    background-size: 100% 100%;
+  }
+  .modal .modal_popup button:hover,
+  #btn_prev:hover,
+  #btn_next:hover,
+  #btn_check:hover,
+  #btn_hint:hover {
+    filter: none;
+  }
+  .modal .modal_popup {
+    width: 41.667vw;
+    height: 24.74vw;
+    padding: 5.208vw 3.646vw 2.604vw;
+  }
+  .modal .modal_popup .msg {
+    font-size: 2.344vw;
+    line-height: 140%;
+  }
+  .modal .modal_popup .close_btn_x {
+    top: 1.563vw;
+    right: 1.563vw;
+    width: 3.646vw;
+    height: 3.646vw;
+    background-size: cover;
+  }
+  .div_horizontal {
+    padding-top: 3.906vw;
+  }
+  .modal .modal_popup .cancel_btn,
+  .modal .modal_popup .close_btn {
+    width: 17.448vw;
+    height: 6.25vw;
+    font-size: 2.083vw;
+  }
+  #bottom_bar::before {
+    height: 3vw;
+    top: -3vw;
+  }
+  .popup_contents {
+    padding-bottom: 180px;
+  }
+  .question {
+    padding-bottom: 120px;
+  }
+}
+
+.addon_Math_Input {
+  border: 4px solid rgb(90, 55, 30) !important;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.addon_Math_Input math-field {
+  border: 0;
+  font-size: 26px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+}
+
+math-field::part(menu-toggle) {
+  display: none;
+}
+math-field::part(virtual-keyboard-toggle) {
+  display: none;
+}
+
+body > .ML__keyboard {
+  z-index: 155;
+}
+
+body > .ML__keyboard .MLK__keycap:hover {
+  background-color: #c9f0eb !important;
+  color: #000 !important;
+  border-radius: 5px;
+  overflow: hidden;
+}
+body > .ML__keyboard .MLK__keycap.is-active {
+  background-color: #c9f0eb !important;
+  color: #000 !important;
+}
+body > .ML__keyboard .MLK__keycap img {
+  width: 100%;
+}
+
+body > .ML__keyboard .MLK__backdrop {
+  background: #f2f2f2;
+}
+.long_img {
+  width: 200%;
+  opacity: 1;
+}
+.key-eng {
+  font-size: 0;
+}
+
+body > .ML__keyboard .italic-a {
+  background-image: url("../../../assets/keycap/key_i_low_a.svg");
+}
+body > .ML__keyboard.shift-active .italic-a {
+  background-image: url("../../../assets/keycap/key_i_up_a.svg");
+}
+
+body > .ML__keyboard .italic-b {
+  background-image: url("../../../assets/keycap/key_i_low_b.svg");
+}
+body > .ML__keyboard.shift-active .italic-b {
+  background-image: url("../../../assets/keycap/key_i_up_b.svg");
+}
+
+body > .ML__keyboard .italic-c {
+  background-image: url("../../../assets/keycap/key_i_low_c.svg");
+}
+body > .ML__keyboard.shift-active .italic-c {
+  background-image: url("../../../assets/keycap/key_i_up_c.svg");
+}
+
+body > .ML__keyboard .italic-d {
+  background-image: url("../../../assets/keycap/key_i_low_d.svg");
+}
+body > .ML__keyboard.shift-active .italic-d {
+  background-image: url("../../../assets/keycap/key_i_up_d.svg");
+}
+
+body > .ML__keyboard .italic-e {
+  background-image: url("../../../assets/keycap/key_i_low_e.svg");
+}
+body > .ML__keyboard.shift-active .italic-e {
+  background-image: url("../../../assets/keycap/key_i_up_e.svg");
+}
+
+body > .ML__keyboard .italic-f {
+  background-image: url("../../../assets/keycap/key_i_low_f.svg");
+}
+body > .ML__keyboard.shift-active .italic-f {
+  background-image: url("../../../assets/keycap/key_i_up_f.svg");
+}
+
+body > .ML__keyboard .italic-g {
+  background-image: url("../../../assets/keycap/key_i_low_g.svg");
+}
+body > .ML__keyboard.shift-active .italic-g {
+  background-image: url("../../../assets/keycap/key_i_up_g.svg");
+}
+
+body > .ML__keyboard .italic-h {
+  background-image: url("../../../assets/keycap/key_i_low_h.svg");
+}
+body > .ML__keyboard.shift-active .italic-h {
+  background-image: url("../../../assets/keycap/key_i_up_h.svg");
+}
+
+body > .ML__keyboard .italic-i {
+  background-image: url("../../../assets/keycap/key_i_low_i.svg");
+}
+body > .ML__keyboard.shift-active .italic-i {
+  background-image: url("../../../assets/keycap/key_i_up_i.svg");
+}
+
+body > .ML__keyboard .italic-j {
+  background-image: url("../../../assets/keycap/key_i_low_j.svg");
+}
+body > .ML__keyboard.shift-active .italic-j {
+  background-image: url("../../../assets/keycap/key_i_up_j.svg");
+}
+
+body > .ML__keyboard .italic-k {
+  background-image: url("../../../assets/keycap/key_i_low_k.svg");
+}
+body > .ML__keyboard.shift-active .italic-k {
+  background-image: url("../../../assets/keycap/key_i_up_k.svg");
+}
+
+body > .ML__keyboard .italic-l {
+  background-image: url("../../../assets/keycap/key_i_low_l.svg");
+}
+body > .ML__keyboard.shift-active .italic-l {
+  background-image: url("../../../assets/keycap/key_i_up_l.svg");
+}
+
+body > .ML__keyboard .italic-m {
+  background-image: url("../../../assets/keycap/key_i_low_m.svg");
+}
+body > .ML__keyboard.shift-active .italic-m {
+  background-image: url("../../../assets/keycap/key_i_up_m.svg");
+}
+
+body > .ML__keyboard .italic-n {
+  background-image: url("../../../assets/keycap/key_i_low_n.svg");
+}
+body > .ML__keyboard.shift-active .italic-n {
+  background-image: url("../../../assets/keycap/key_i_up_n.svg");
+}
+
+body > .ML__keyboard .italic-o {
+  background-image: url("../../../assets/keycap/key_i_low_o.svg");
+}
+body > .ML__keyboard.shift-active .italic-o {
+  background-image: url("../../../assets/keycap/key_i_up_o.svg");
+}
+
+body > .ML__keyboard .italic-p {
+  background-image: url("../../../assets/keycap/key_i_low_p.svg");
+}
+body > .ML__keyboard.shift-active .italic-p {
+  background-image: url("../../../assets/keycap/key_i_up_p.svg");
+}
+
+body > .ML__keyboard .italic-q {
+  background-image: url("../../../assets/keycap/key_i_low_q.svg");
+}
+body > .ML__keyboard.shift-active .italic-q {
+  background-image: url("../../../assets/keycap/key_i_up_q.svg");
+}
+
+body > .ML__keyboard .italic-r {
+  background-image: url("../../../assets/keycap/key_i_low_r.svg");
+}
+body > .ML__keyboard.shift-active .italic-r {
+  background-image: url("../../../assets/keycap/key_i_up_r.svg");
+}
+
+body > .ML__keyboard .italic-s {
+  background-image: url("../../../assets/keycap/key_i_low_s.svg");
+}
+body > .ML__keyboard.shift-active .italic-s {
+  background-image: url("../../../assets/keycap/key_i_up_s.svg");
+}
+
+body > .ML__keyboard .italic-t {
+  background-image: url("../../../assets/keycap/key_i_low_t.svg");
+}
+body > .ML__keyboard.shift-active .italic-t {
+  background-image: url("../../../assets/keycap/key_i_up_t.svg");
+}
+
+body > .ML__keyboard .italic-u {
+  background-image: url("../../../assets/keycap/key_i_low_u.svg");
+}
+body > .ML__keyboard.shift-active .italic-u {
+  background-image: url("../../../assets/keycap/key_i_up_u.svg");
+}
+
+body > .ML__keyboard .italic-v {
+  background-image: url("../../../assets/keycap/key_i_low_v.svg");
+}
+body > .ML__keyboard.shift-active .italic-v {
+  background-image: url("../../../assets/keycap/key_i_up_v.svg");
+}
+
+body > .ML__keyboard .italic-w {
+  background-image: url("../../../assets/keycap/key_i_low_w.svg");
+}
+body > .ML__keyboard.shift-active .italic-w {
+  background-image: url("../../../assets/keycap/key_i_up_w.svg");
+}
+
+body > .ML__keyboard .italic-x {
+  background-image: url("../../../assets/keycap/key_i_low_x.svg");
+}
+body > .ML__keyboard.shift-active .italic-x {
+  background-image: url("../../../assets/keycap/key_i_up_x.svg");
+}
+
+body > .ML__keyboard .italic-y {
+  background-image: url("../../../assets/keycap/key_i_low_y.svg");
+}
+body > .ML__keyboard.shift-active .italic-y {
+  background-image: url("../../../assets/keycap/key_i_up_y.svg");
+}
+
+body > .ML__keyboard .italic-z {
+  background-image: url("../../../assets/keycap/key_i_low_z.svg");
+}
+body > .ML__keyboard.shift-active .italic-z {
+  background-image: url("../../../assets/keycap/key_i_up_z.svg");
+}
+
+body > .ML__keyboard .shift {
+  font-size: 0 !important;
+  background-color: #e1e1e1 !important;
+  background-image: url("../../../assets/keycap/fn_shift_off.svg") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+}
+body > .ML__keyboard .shift.is-active {
+  background-image: url("../../../assets/keycap/fn_shift_on.svg") !important;
+}
+body > .ML__keyboard.is-caps-lock .shift {
+  background-image: url("../../../assets/keycap/fn_shift_lock.svg") !important;
+}
+
+body > .ML__keyboard .roman-a {
+  background-image: url("../../../assets/keycap/key_r_low_a.svg");
+}
+body > .ML__keyboard.shift-active .roman-a {
+  background-image: url("../../../assets/keycap/key_r_up_a.svg");
+}
+
+body > .ML__keyboard .roman-b {
+  background-image: url("../../../assets/keycap/key_r_low_b.svg");
+}
+body > .ML__keyboard.shift-active .roman-b {
+  background-image: url("../../../assets/keycap/key_r_up_b.svg");
+}
+
+body > .ML__keyboard .roman-c {
+  background-image: url("../../../assets/keycap/key_r_low_c.svg");
+}
+body > .ML__keyboard.shift-active .roman-c {
+  background-image: url("../../../assets/keycap/key_r_up_c.svg");
+}
+
+body > .ML__keyboard .roman-d {
+  background-image: url("../../../assets/keycap/key_r_low_d.svg");
+}
+body > .ML__keyboard.shift-active .roman-d {
+  background-image: url("../../../assets/keycap/key_r_up_d.svg");
+}
+
+body > .ML__keyboard .roman-e {
+  background-image: url("../../../assets/keycap/key_r_low_e.svg");
+}
+body > .ML__keyboard.shift-active .roman-e {
+  background-image: url("../../../assets/keycap/key_r_up_e.svg");
+}
+
+body > .ML__keyboard .roman-f {
+  background-image: url("../../../assets/keycap/key_r_low_f.svg");
+}
+body > .ML__keyboard.shift-active .roman-f {
+  background-image: url("../../../assets/keycap/key_r_up_f.svg");
+}
+
+body > .ML__keyboard .roman-g {
+  background-image: url("../../../assets/keycap/key_r_low_g.svg");
+}
+body > .ML__keyboard.shift-active .roman-g {
+  background-image: url("../../../assets/keycap/key_r_up_g.svg");
+}
+
+body > .ML__keyboard .roman-h {
+  background-image: url("../../../assets/keycap/key_r_low_h.svg");
+}
+body > .ML__keyboard.shift-active .roman-h {
+  background-image: url("../../../assets/keycap/key_r_up_h.svg");
+}
+
+body > .ML__keyboard .roman-i {
+  background-image: url("../../../assets/keycap/key_r_low_i.svg");
+}
+body > .ML__keyboard.shift-active .roman-i {
+  background-image: url("../../../assets/keycap/key_r_up_i.svg");
+}
+
+body > .ML__keyboard .roman-j {
+  background-image: url("../../../assets/keycap/key_r_low_j.svg");
+}
+body > .ML__keyboard.shift-active .roman-j {
+  background-image: url("../../../assets/keycap/key_r_up_j.svg");
+}
+
+body > .ML__keyboard .roman-k {
+  background-image: url("../../../assets/keycap/key_r_low_k.svg");
+}
+body > .ML__keyboard.shift-active .roman-k {
+  background-image: url("../../../assets/keycap/key_r_up_k.svg");
+}
+
+body > .ML__keyboard .roman-l {
+  background-image: url("../../../assets/keycap/key_r_low_l.svg");
+}
+body > .ML__keyboard.shift-active .roman-l {
+  background-image: url("../../../assets/keycap/key_r_up_l.svg");
+}
+
+body > .ML__keyboard .roman-m {
+  background-image: url("../../../assets/keycap/key_r_low_m.svg");
+}
+body > .ML__keyboard.shift-active .roman-m {
+  background-image: url("../../../assets/keycap/key_r_up_m.svg");
+}
+
+body > .ML__keyboard .roman-n {
+  background-image: url("../../../assets/keycap/key_r_low_n.svg");
+}
+body > .ML__keyboard.shift-active .roman-n {
+  background-image: url("../../../assets/keycap/key_r_up_n.svg");
+}
+
+body > .ML__keyboard .roman-o {
+  background-image: url("../../../assets/keycap/key_r_low_o.svg");
+}
+body > .ML__keyboard.shift-active .roman-o {
+  background-image: url("../../../assets/keycap/key_r_up_o.svg");
+}
+
+body > .ML__keyboard .roman-p {
+  background-image: url("../../../assets/keycap/key_r_low_p.svg");
+}
+body > .ML__keyboard.shift-active .roman-p {
+  background-image: url("../../../assets/keycap/key_r_up_p.svg");
+}
+
+body > .ML__keyboard .roman-q {
+  background-image: url("../../../assets/keycap/key_r_low_q.svg");
+}
+body > .ML__keyboard.shift-active .roman-q {
+  background-image: url("../../../assets/keycap/key_r_up_q.svg");
+}
+
+body > .ML__keyboard .roman-r {
+  background-image: url("../../../assets/keycap/key_r_low_r.svg");
+}
+body > .ML__keyboard.shift-active .roman-r {
+  background-image: url("../../../assets/keycap/key_r_up_r.svg");
+}
+
+body > .ML__keyboard .roman-s {
+  background-image: url("../../../assets/keycap/key_r_low_s.svg");
+}
+body > .ML__keyboard.shift-active .roman-s {
+  background-image: url("../../../assets/keycap/key_r_up_s.svg");
+}
+
+body > .ML__keyboard .roman-t {
+  background-image: url("../../../assets/keycap/key_r_low_t.svg");
+}
+body > .ML__keyboard.shift-active .roman-t {
+  background-image: url("../../../assets/keycap/key_r_up_t.svg");
+}
+
+body > .ML__keyboard .roman-u {
+  background-image: url("../../../assets/keycap/key_r_low_u.svg");
+}
+body > .ML__keyboard.shift-active .roman-u {
+  background-image: url("../../../assets/keycap/key_r_up_u.svg");
+}
+
+body > .ML__keyboard .roman-v {
+  background-image: url("../../../assets/keycap/key_r_low_v.svg");
+}
+body > .ML__keyboard.shift-active .roman-v {
+  background-image: url("../../../assets/keycap/key_r_up_v.svg");
+}
+body > .ML__keyboard .roman-w {
+  background-image: url("../../../assets/keycap/key_r_low_w.svg");
+}
+body > .ML__keyboard.shift-active .roman-w {
+  background-image: url("../../../assets/keycap/key_r_up_w.svg");
+}
+
+body > .ML__keyboard .roman-x {
+  background-image: url("../../../assets/keycap/key_r_low_x.svg");
+}
+body > .ML__keyboard.shift-active .roman-x {
+  background-image: url("../../../assets/keycap/key_r_up_x.svg");
+}
+
+body > .ML__keyboard .roman-y {
+  background-image: url("../../../assets/keycap/key_r_low_y.svg");
+}
+body > .ML__keyboard.shift-active .roman-y {
+  background-image: url("../../../assets/keycap/key_r_up_y.svg");
+}
+
+body > .ML__keyboard .roman-z {
+  background-image: url("../../../assets/keycap/key_r_low_z.svg");
+}
+body > .ML__keyboard.shift-active .roman-z {
+  background-image: url("../../../assets/keycap/key_r_up_z.svg");
+}
+
+body > .ML__keyboard.shift-active .alpha {
+  background-image: url("../../../assets/keycap/key_alpha_shift.svg");
+}
+
+body > .ML__keyboard.shift-active .alpha > span,
+body > .ML__keyboard.shift-active .alpha > img {
+  display: none;
+}
+
+body > .ML__keyboard .ML__edit-toolbar.right {
+  display: none;
+}
+body > .ML__keyboard .MLK__toolbar .left {
+  width: 100%;
+  justify-content: center;
+  padding: 0;
+  font-family: "Noto Sans KR";
+}
+body > .ML__keyboard .MLK__toolbar .left div.selected {
+  border-color: #1ecfbb;
+  color: #1ecfbb;
+}
+body > .ML__keyboard .MLK__toolbar .left div:not(.disabled):not(.selected):hover {
+  color: #1ecfbb;
+}
+body > .ML__keyboard div[role="presentation"] > div {
+  padding: 5px;
+  background: #9c9c9c;
+}
+body > .ML__keyboard div[role="presentation"] > div .MLK__keycap {
+  background: #fff;
+  margin: 4px;
+}
+body > .ML__keyboard div[role="presentation"] img {
+  width: 130% !important;
+}
+body > .ML__keyboard .gray_key,
+body > .ML__keyboard div[role="presentation"] > div .MLK__keycap .gray_key:not(.shift) {
+  background: #e1e1e1;
+  height: 60px;
+}
+body > .ML__keyboard .MLK__row > div {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+body > .ML__keyboard .MLK__row > div.action {
+  height: 60px;
+}
+
+mjx-container {
+  font-size: 100% !important; /* CSS로 100% 강제 */
+}
+
+/* 수식 띄어쓰기 시 왼쪽 정렬을 하도록 한다.*/
+/*mjx-mtd {*/
+/*    text-align: left !important;*/
+/*}*/
+
+/*mjx-container {*/
+/*    font-size: 100% !important; !* CSS로 100% 강제 *!*/
+/*}*/
+
+.math_field {
+  padding-top: 50px;
+  border-radius: 10px;
+  border: 2px solid #000 !important;
+  outline: 0;
+  position: relative;
+  min-width: 320px !important;
+  max-width: 1000px !important;
+  font-family: "MathJax_Main", "MathJax_Latin", "MathJax_Operators", "MathJax_Misc", "MathJax_Normal";
+}
+
+.selector-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  background-color: #222;
+}
+.left-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.right-column {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  margin-left: 0;
+}
+
+.vertical-button {
+  height: 80%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  background: #4d4d4d;
+  color: #fff;
+  font-size: 12px;
+  border: none;
+  white-space: nowrap;
+  align-self: center;
+}
+.vertical-divider {
+  width: 1px;
+  height: 70%;
+  background-color: #ccc;
+  margin: 0 10px;
+  align-self: center;
+}
+
+div select.topButton.disabled,
+div select.curriculum.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+  color: #fbfbfb;
+}
+
+.twin_info .twin_info_box p#twin_question_info.twin_info_content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  padding: 0 5px;
+  height: 20px;
+  background: #4d4d4d;
+  color: #fff;
+  font-size: 12px;
+  border: none;
+  white-space: nowrap;
+}
+
+.video-playback-rate  {
+padding-right: 8px !important;
+}
+
+/* 2026-02-19
+다운로드형 외부 링크 직지브라우저 -> 인터넷 브라우저로 열리게 수정 */
+.external-link-button-wrapper {
+  cursor: pointer;
+}
+.external-link-button-wrapper a {
+  pointer-events: none;
+}
